@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>بلاسيبو — رحلة ويندي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="asset1.webp">
+<style>
+  :root{
+    --bg:#04060f; --ink:#eef2ff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .screen{display:none;min-height:100svh}
+  .screen.active{display:block;animation:fadeIn .45s ease both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Entry ---------- */
+  #screen-entry{position:relative;overflow:hidden;background:#02040f}
+  .hero-bg{position:absolute;inset:0;background:url(asset2.webp) center 38%/cover no-repeat;animation:heroZoom 24s ease-in-out infinite alternate}
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.035)}}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,15,.25) 0%,rgba(4,6,15,0) 28%,rgba(4,6,15,0) 68%,rgba(4,6,15,.55) 100%)}
+  .entry-inner{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 20px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+  /* Entry CTA: «بلاسيبو» in white handwritten Arabic (Aref Ruqaa —
+     ruqaa handwriting) with a soft neon glow, in a small slim
+     dark-glass capsule lit like the cube: blue from the left,
+     red from the right, melting into a dark violet centre. */
+  .btn-neon{
+    position:relative;isolation:isolate;overflow:hidden;
+    border:none;border-radius:99px;
+    padding:2px 30px 10px;
+    background:
+      radial-gradient(130% 190% at 2% 50%,rgba(52,138,255,.3),rgba(52,138,255,0) 58%),
+      radial-gradient(130% 190% at 98% 50%,rgba(255,44,76,.28),rgba(255,44,76,0) 58%),
+      linear-gradient(90deg,#08235c 0%,#0e2a63 24%,#151840 50%,#430d24 76%,#690d1e 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.16),
+      inset 0 1px 0 rgba(255,255,255,.32),
+      inset 0 -10px 18px rgba(0,0,0,.38),
+      0 14px 32px rgba(0,0,0,.55),
+      -14px 10px 34px rgba(38,110,255,.3),
+      14px 10px 34px rgba(255,40,75,.28);
+    transition:transform .3s ease,box-shadow .3s ease,filter .3s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-neon::before{
+    content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 42%,rgba(255,255,255,0) 62%);
+  }
+  .btn-neon::after{
+    content:"";position:absolute;top:20%;bottom:20%;left:50%;width:1px;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.18),transparent);
+  }
+  .btn-neon .neon-word{
+    position:relative;z-index:2;display:block;
+    font-family:"Aref Ruqaa",serif;font-weight:700;
+    font-size:clamp(2rem,7vw,2.45rem);line-height:1.4;
+    color:#fff;white-space:nowrap;
+    -webkit-text-stroke:.8px #fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 10px rgba(255,255,255,.32);
+    animation:neonBreath 3.6s ease-in-out infinite;
+  }
+  /* Tap hint: a soft ring keeps expanding out of the capsule and a
+     small «دوسي هنا» with a bobbing chevron sits under it, so it
+     reads as pressable without adding clutter to the scene. */
+  .cta-wrap{display:flex;flex-direction:column;align-items:center;gap:9px}
+  .btn-neon{animation:tapRing 2.4s ease-out infinite}
+  @keyframes tapRing{
+    0%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -10px 18px rgba(0,0,0,.38),0 14px 32px rgba(0,0,0,.55),-14px 10px 34px rgba(38,110,255,.3),14px 10px 34px rgba(255,40,75,.28),0 0 0 0 rgba(255,255,255,.45)}
+    70%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -10px 18px rgba(0,0,0,.38),0 14px 32px rgba(0,0,0,.55),-14px 10px 34px rgba(38,110,255,.3),14px 10px 34px rgba(255,40,75,.28),0 0 0 20px rgba(255,255,255,0)}
+    100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -10px 18px rgba(0,0,0,.38),0 14px 32px rgba(0,0,0,.55),-14px 10px 34px rgba(38,110,255,.3),14px 10px 34px rgba(255,40,75,.28),0 0 0 0 rgba(255,255,255,0)}
+  }
+  .tap-hint-entry{display:flex;flex-direction:column;align-items:center;gap:1px;color:rgba(238,242,255,.85);font-size:.86rem;font-weight:700;letter-spacing:.14em;text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
+  .tap-hint-entry svg{width:18px;height:18px;animation:chevBob 1.6s ease-in-out infinite;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+  @keyframes chevBob{0%,100%{transform:translateY(3px);opacity:.55}50%{transform:translateY(-3px);opacity:1}}
+  .btn-neon:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  .btn-neon:active{transform:translateY(0) scale(.98)}
+  .btn-neon:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:4px}
+  @keyframes neonBreath{
+    0%,100%{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 8px rgba(255,255,255,.26)}
+    50%{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 13px rgba(255,255,255,.42)}
+  }
+
+  /* ---------- Chapter 1 title card ---------- */
+  /* Cinematic card shown right after the entry button: Wendy standing
+     in the blue half of the cube (same gaze as Lege-Cy), "Chapter 1"
+     in elegant letterspaced English over the dark floor. The square
+     artwork is cover-cropped with the focal point on Wendy so she and
+     a slice of the red half stay in frame on portrait phones. */
+  #screen-chapter1{position:relative;overflow:hidden;background:#02040f}
+  #screen-chapter1.active{animation:fadeIn 1s ease both}
+  .ch1-bg{position:absolute;inset:0;background:url(asset3.webp) 40% center/cover no-repeat;animation:ch1Push 5s ease-out both}
+  @keyframes ch1Push{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .ch1-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,4,15,.35) 0%,rgba(2,4,15,0) 26%,rgba(2,4,15,0) 58%,rgba(2,4,15,.72) 100%)}
+  .ch1-inner{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:28px 20px calc(9svh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ch1-title{
+    margin:0;direction:ltr;font-family:"Marcellus",serif;font-weight:400;
+    font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.15;color:#f4f7ff;white-space:nowrap;
+    text-shadow:0 4px 34px rgba(0,0,0,.85),0 0 26px rgba(87,215,255,.35);
+    animation:ch1Title 1.8s cubic-bezier(.22,.61,.21,1) .35s both;
+  }
+  @keyframes ch1Title{
+    from{opacity:0;letter-spacing:.55em;filter:blur(10px);transform:translateY(14px)}
+    to{opacity:1;letter-spacing:.32em;filter:blur(0);transform:none}
+  }
+  .ch1-rule{width:min(220px,52vw);height:1px;margin:20px 0 0;background:linear-gradient(90deg,transparent,rgba(87,215,255,.85) 32%,rgba(255,255,255,.9) 50%,rgba(255,46,77,.85) 68%,transparent);animation:ch1Fade 1.4s ease 1.15s both}
+  @keyframes ch1Fade{from{opacity:0}to{opacity:1}}
+  @media (min-aspect-ratio:1/1){
+    .ch1-bg{background-position:center 58%}
+  }
+  #screen-chapter1{cursor:pointer}
+
+  /* ---------- Films ---------- */
+  /* One screen and one video element carry all four films. Each
+     film's black title card is baked into the video itself and
+     the music starts halfway through the word, so the site adds
+     no title screen of its own — and no button, ever. */
+  #screen-film{position:relative;overflow:hidden;background:#000}
+  #screen-film.active{animation:none}
+  #film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .6s ease}
+  #screen-film.playing #film-video{opacity:1}
+  /* The other three films reuse this same screen and the same
+     video element (see the script): one element that has already
+     played with sound is the one browsers let keep playing. */
+  /* ---------- Chapter 2 countdown ---------- */
+  /* The end of Chapter 1: black, the cube's blue and red breathing
+     faintly from either side, "Chapter 2" in the same elegant
+     letterspaced Marcellus as the Chapter 1 card, and the time
+     left until it opens. A small quiet pill at the top lets her
+     replay Chapter 1 from the homepage. */
+  #screen-countdown{position:relative;overflow:hidden;background:#000}
+  #screen-countdown.active{animation:fadeIn 1.2s ease both}
+  .cd-glow{position:absolute;inset:0;background:
+    radial-gradient(90% 70% at 0% 50%,rgba(38,110,255,.14),rgba(38,110,255,0) 60%),
+    radial-gradient(90% 70% at 100% 50%,rgba(255,40,75,.12),rgba(255,40,75,0) 60%)}
+  .cd-inner{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 20px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Half blue, half red, split down the middle like the cube
+     on the homepage: the title and the note carry the split in
+     one gradient, and the count's left half (days, hours) is
+     blue while its right half (minutes, seconds) is red. */
+  .cd-title{
+    margin:0;direction:ltr;font-family:"Marcellus",serif;font-weight:400;
+    font-size:clamp(2.2rem,8.5vw,4.2rem);line-height:1.15;white-space:nowrap;
+    letter-spacing:.32em;text-indent:.32em;
+    background:linear-gradient(90deg,#57d7ff 0%,#57d7ff 50%,#ff2e4d 50%,#ff2e4d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(0,0,0,.85));
+  }
+  .cd-rule{width:min(220px,52vw);height:1px;margin:22px 0 0;background:linear-gradient(90deg,transparent,rgba(87,215,255,.85) 32%,rgba(255,255,255,.9) 50%,rgba(255,46,77,.85) 68%,transparent)}
+  .cd-note{
+    margin:22px 0 0;font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.15rem,4.6vw,1.45rem);
+    background:linear-gradient(90deg,#9fd4ff 0%,#9fd4ff 50%,#ff8fa5 50%,#ff8fa5 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 12px rgba(0,0,0,.6));
+  }
+  .cd-grid{direction:ltr;display:flex;gap:clamp(8px,3vw,44px);margin-top:38px}
+  .cd-cell{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:2.2em}
+  .cd-num{font-family:"Marcellus",serif;font-size:clamp(2rem,10vw,4.4rem);line-height:1;font-variant-numeric:tabular-nums}
+  .cd-cell.cd-blue .cd-num{color:#57d7ff;text-shadow:0 0 24px rgba(87,215,255,.4)}
+  .cd-cell.cd-red .cd-num{color:#ff4d6a;text-shadow:0 0 24px rgba(255,46,77,.4)}
+  .cd-label{font-family:"Amiri",serif;font-weight:700;font-size:1rem}
+  .cd-cell.cd-blue .cd-label{color:rgba(159,212,255,.8)}
+  .cd-cell.cd-red .cd-label{color:rgba(255,143,165,.85)}
+  .cd-sep{font-family:"Marcellus",serif;font-size:clamp(1.7rem,8vw,3.6rem);line-height:1.15}
+  .cd-sep.cd-blue{color:rgba(87,215,255,.45)}
+  .cd-sep.cd-red{color:rgba(255,77,106,.5)}
+  .replay-btn{
+    position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px;
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;
+    padding:7px 16px 9px;border-radius:99px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(10,14,30,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:rgba(238,242,255,.88);font-family:"Amiri",serif;font-weight:700;font-size:1.02rem;line-height:1;
+    transition:border-color .3s ease,color .3s ease,background .3s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .replay-btn svg{width:15px;height:15px;flex:none}
+  .replay-btn:hover{border-color:rgba(159,212,255,.65);color:#fff;background:rgba(16,24,52,.6)}
+  .replay-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+  /* ---------- Story summary: typewriter ---------- */
+  /* After the film, the story is typed out in cube blue on black,
+     letter by letter, like an old typewriter. Amiri gives the
+     old-print feel; a hidden ghost of each line reserves its exact
+     wrapped height so the block never jumps while typing. */
+  #screen-summary,#screen-summary-bp,#screen-summary-tripod,#screen-summary-zerof,#screen-summary-chapter{background:#000;cursor:pointer}
+  #screen-summary.active,#screen-summary-bp.active,#screen-summary-tripod.active,#screen-summary-zerof.active,#screen-summary-chapter.active{animation:fadeIn 1.2s ease both}
+  .summary-inner{
+    min-height:100svh;display:flex;align-items:center;justify-content:center;
+    padding:40px 26px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .typewriter{
+    width:100%;max-width:720px;
+    font-family:"Amiri",serif;font-weight:700;
+    font-size:clamp(1.45rem,5.4vw,2.05rem);line-height:1.78;
+    color:#5ec8ff;
+    text-shadow:0 0 14px rgba(62,160,255,.35),0 0 2px rgba(120,205,255,.5);
+  }
+  .tw-line{position:relative;margin:0 0 .16em}
+  .typewriter.page-turn{animation:pageTurn .7s ease both}
+  @keyframes pageTurn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* The closing line lands alone, bigger and extra-bold. Amiri's
+     bold is its heaviest cut, so a same-colour stroke thickens it
+     further without changing the blue. */
+  .typewriter.bold-page{
+    font-size:clamp(1.95rem,7.6vw,2.9rem);line-height:1.65;text-align:center;
+    -webkit-text-stroke:.7px #5ec8ff;
+    text-shadow:0 0 18px rgba(62,160,255,.45),0 0 3px rgba(120,205,255,.6);
+  }
+  .tw-line:last-child{margin-bottom:0}
+  .tw-ghost{visibility:hidden}
+  .tw-live{position:absolute;inset:0}
+  .tw-cursor{
+    display:inline-block;width:.09em;height:.95em;margin-inline-start:.14em;
+    vertical-align:-.12em;background:#8fd8ff;border-radius:1px;
+    box-shadow:0 0 10px rgba(94,200,255,.8);
+    animation:cursorBlink 1.05s steps(1) infinite;
+  }
+  @keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Portrait screens: taller cut of the same scene so cover keeps
+     Wendy on both the blue and red sides fully in frame. */
+  @media (max-aspect-ratio:1/1){
+    .hero-bg{background-image:url(asset4.webp);background-position:center}
+  }
+  @media (max-width:640px){
+    .btn-neon{padding:1px 27px 9px}
+    .btn-neon .neon-word{font-size:1.95rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-bg,.btn-neon,.btn-neon .neon-word,.tap-hint-entry svg,.ch1-bg,.ch1-title,.ch1-rule,.tw-cursor,.typewriter.page-turn{animation:none}
+    #film-video{transition-duration:.4s}
+    .replay-btn{transition:none}
+    .ch1-title{letter-spacing:.32em}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ENTRY ============ -->
+<section id="screen-entry" class="screen active">
+  <div class="hero-bg" role="img" aria-label="ويندي كرتوني واقفة جوه مكعب بلاسيبو، ناحية زرقا وناحية حمرا"></div>
+  <div class="hero-shade"></div>
+  <div class="entry-inner wrap">
+    <div class="cta-row">
+      <div class="cta-wrap">
+        <button class="btn-neon" id="enter-btn" aria-label="ابدأي الرحلة"><span class="neon-word">بلاسيبو</span></button>
+        <div class="tap-hint-entry" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+          <span>دوسي هنا</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 1 TITLE CARD ============ -->
+<section id="screen-chapter1" class="screen" aria-label="Chapter 1">
+  <div class="ch1-bg" role="img" aria-label="ويندي واقفة في الناحية الزرقا من المكعب وباصة للكاميرا من جنب، والناحية التانية حمرا"></div>
+  <div class="ch1-shade"></div>
+  <div class="ch1-inner">
+    <h2 class="ch1-title" dir="ltr" lang="en">Chapter 1</h2>
+    <div class="ch1-rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ FILMS (one element, four songs) ============ -->
+<section id="screen-film" class="screen" aria-label="فيلم بكام">
+  <video id="film-video" src="bkam.mp4" playsinline preload="metadata"></video>
+</section>
+
+<!-- ============ STORY SUMMARY (TYPEWRITER) ============ -->
+<section id="screen-summary" class="screen" aria-label="ملخص القصة">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter" aria-hidden="true"></div>
+    <p class="sr-only">بعد ما كان الزعل مسيطر على حالتها، قررت إنها هتسيب التليفون وتفتح الدرج عشان تاخد حباية البلاسيبو. رغم إنها كانت دايخة، حسستها إنها واعية وصاحية للي بيحصل حواليها. وإنها مش مستنية الاهتمام من حد، ولا عايزاه أصلًا. لأنها عارفة إن بعد الاهتمام ده كله، الناس بتبيع بعض ببلاش... مش بسعر حتى. ده اللي حفزها تكتب أول فصل في القصة ...... مش مستنيه حاجة من حد ومش عاوزه حد</p>
+  </div>
+</section>
+
+<!-- ============ BULLETPROOF STORY SUMMARY (TYPEWRITER) ============ -->
+<section id="screen-summary-bp" class="screen" aria-label="ملخص القصة بعد بولت بروف">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-bp" aria-hidden="true"></div>
+    <p class="sr-only">ويندي رغم ان الولد كان بيعمل كل حاجة عشان يبهرها وعشان يثبتلها انه بيحبها، هي كان عندها رؤية تانية: انها لو قربت منه واديتله فرصة هو ممكن يسيبها، فهي في المقابل مرضيتش تديله الفرصة دي عشان تحمي نفسها. والناس اللي كانوا بيتريقوا عليها بقوا خايفين منها من الكلام اللي بيتقال عليها انها توكسيك وانها بتأذي اللي بيقرب منها، بس هي مجرد بتحمي نفسها مش اكتر من اللي حواليها.</p>
+  </div>
+</section>
+
+<!-- ============ TRIPOD STORY SUMMARY (TYPEWRITER) ============ -->
+<section id="screen-summary-tripod" class="screen" aria-label="ملخص القصة بعد ترايبود">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-tripod" aria-hidden="true"></div>
+    <p class="sr-only">ويندي في المرحلة دي بدأت تفكر بجد تدي فرصة للولد، بعد ما كانت قافلة الباب تمامًا. هي عارفة إن في مشاكل ممكن تحصل، وإنها لو وقعت في حالة نفسية وحشة هتدفنها جواها وتطلع منها لوحدها زي ما اتعودت، بس قالت هجرب ومش هخسر حاجة، ولو حست إن الموضوع هيضرها هتلحق نفسها قبل ما تغرق. بس هي مش هتقبل أي حد، هي هتصفي وتختار أنضف ناس، لأنها بقت شايفة إن الدايرة اللي حواليها سامة، وإن صحابها كانوا بيشدوها لطريق يضرها ويفهموها مبادئ غلط، وهي مكنتش مدركة ده وقتها. والولد لسه بيحاول ومفقدش الأمل، حتى لو هيمشي تسعين كيلو على رجليه عشان يوصلها، وهي واقفة ثابتة زي الترايبود، بتراقب من بعيد وبتقرر على مهلها. هي فاقت لنفسها قبل ما تحبه، وعارفة إنهم ممكن ميتفقوش وإنه ممكن ميستحملش، فمش هتتسابق معاه في مين يبرر الأول، ومش هتبقى طول عمرها ماشية ع الفاضي ورا حد ممكن يكون بيلعب.</p>
+  </div>
+</section>
+
+<!-- ============ ZERO F STORY SUMMARY (TYPEWRITER) ============ -->
+<section id="screen-summary-zerof" class="screen" aria-label="ملخص القصة بعد زيرو إف">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-zerof" aria-hidden="true"></div>
+    <p class="sr-only">ويندي وصلت لآخر مرحلة في الفصل ده: بقت منظمة، ومش فاضية لحد، ومش مستنية عطف من حد. بقت تبعد عن المزيفين واللي بيقربوا عشان مصلحة، وشايفة تشغيل الدماغ اللي حواليها ومكبرة. اللي أذوها علموها، فبقت تشكرهم من بعيد وتمشي. بقت زيرو إف: صفر اهتمام، صفر ردة فعل، ودماغها عمرها ما صدت.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 1 SUMMARY (TYPEWRITER) ============ -->
+<section id="screen-summary-chapter" class="screen" aria-label="ملخص شابتر 1">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-chapter" aria-hidden="true"></div>
+    <p class="sr-only">في أول فصل، ويندي كانت زعلانة فخدت حباية البلاسيبو، فشافت الناس بتبيع بعض ببلاش وقررت تكتب قصتها. لبست بولت بروف وبقت باردة قدام أي موقف، ومرضيتش تدي فرصة للولد اللي بيحبها عشان تحمي نفسها، فبقى الناس خايفين منها وبيقولوا عليها توكسيك وهي بس بتحمي نفسها. بقت ثابتة زي الترايبود، وفكرت تدي فرصة بس على مهلها ومن غير ما تغرق. وفي الآخر بقت زيرو إف: منظمة، مش فاضية لحد، وبعيدة عن المزيفين، ومفيش حاجة بتأثر فيها.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 COUNTDOWN ============ -->
+<section id="screen-countdown" class="screen" aria-label="العد التنازلي لشابتر 2">
+  <div class="cd-glow" aria-hidden="true"></div>
+  <button class="replay-btn" id="replay-btn" aria-label="إعادة شابتر 1 من الأول">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg>
+    <span>إعادة شابتر 1</span>
+  </button>
+  <div class="cd-inner">
+    <h2 class="cd-title" dir="ltr" lang="en">Chapter 2</h2>
+    <div class="cd-rule" aria-hidden="true"></div>
+    <p class="cd-note" id="cd-note">بيفتح 25 ديسمبر 2027، نص الليل بتوقيت القاهرة</p>
+    <div class="cd-grid" dir="ltr" role="timer" aria-label="الوقت المتبقي على شابتر 2">
+      <div class="cd-cell cd-blue"><span class="cd-num" id="cd-days">00</span><span class="cd-label" lang="ar">يوم</span></div>
+      <span class="cd-sep cd-blue" aria-hidden="true">:</span>
+      <div class="cd-cell cd-blue"><span class="cd-num" id="cd-hours">00</span><span class="cd-label" lang="ar">ساعة</span></div>
+      <span class="cd-sep cd-red" aria-hidden="true">:</span>
+      <div class="cd-cell cd-red"><span class="cd-num" id="cd-mins">00</span><span class="cd-label" lang="ar">دقيقة</span></div>
+      <span class="cd-sep cd-red" aria-hidden="true">:</span>
+      <div class="cd-cell cd-red"><span class="cd-num" id="cd-secs">00</span><span class="cd-label" lang="ar">ثانية</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+var filmVideo = document.getElementById("film-video");
+var filmScreen = document.getElementById("screen-film");
+var summaryScreen = document.getElementById("screen-summary");
+var chapter1Timer = null;
+var needsUnmute = false;
+var suppressVideoClick = false;
+var primedStage = null;
+var currentFilmStage = "bkam";
+var filmStartedStages = {};
+var filmCompletedStages = {};
+var resumeT = 0;
+var FILMS = {
+  "bkam":        {src: "bkam.mp4",        label: "فيلم بكام"},
+  "bulletproof": {src: "bulletproof.mp4", label: "فيلم Bulletproof"},
+  "tripod":      {src: "tripod.mp4",      label: "فيلم Tripod"},
+  "zerof":       {src: "zerof.mp4",       label: "فيلم Zero F"}
+};
+
+/* ---------- Remember where this browser stopped ---------- */
+/* The furthest point reached is kept in this browser's
+   localStorage, so reopening the page picks the story back up
+   instead of starting over: a finished Chapter 1 opens straight
+   on the Chapter 2 countdown, and stopping mid-way returns to
+   that screen (a film resumes paused at the saved second and
+   her first tap on it plays it with sound, so nothing plays
+   muted or out of order). The replay pill on the countdown
+   clears the save and returns to the homepage. Storage can be
+   unavailable (private windows, blocked cookies); every access
+   is guarded and the story simply starts fresh then. */
+var PROGRESS_KEY = "placebo-wendy-progress-v1";
+function saveProgress(stage, t){
+  try {
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({stage: stage, t: t || 0}));
+  } catch (e) {}
+}
+function loadProgress(){
+  try {
+    var raw = window.localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    var data = JSON.parse(raw);
+    if (!data || typeof data.stage !== "string") return null;
+    return data;
+  } catch (e) { return null; }
+}
+function clearProgress(){
+  try { window.localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+}
+
+/* ---------- One video element for all four films ---------- */
+/* This is the fix for the black screen after the first summary.
+   A brand-new video element whose first play() comes from a
+   timer — minutes after her last tap, inside the frame — is
+   refused by the browser's autoplay rules, sound first and the
+   muted retry too, so the film sat paused on its black first
+   frame. The element that already played Bkam with sound is
+   trusted, so every film plays through this same element: the
+   next song is loaded into it while its summary types, and at
+   the transition play() is all that is left to do. No button,
+   no hint pill — if sound is ever refused anyway, the picture
+   still plays muted and her first tap anywhere turns the sound
+   on, invisibly. */
+function loadFilm(stage){
+  if (currentFilmStage === stage) return;
+  currentFilmStage = stage;
+  delete filmVideo.dataset.userPaused;
+  delete filmVideo.dataset.resumePaused;
+  filmScreen.classList.remove("playing");
+  filmScreen.setAttribute("aria-label", FILMS[stage].label);
+  filmVideo.pause();
+  filmVideo.preload = "auto";
+  /* Setting src alone starts the load; an explicit load() right
+     after can abort that first request and leave a black frame
+     on a slow connection. */
+  filmVideo.src = FILMS[stage].src;
+}
+/* Quietly retry a film that has not actually started yet —
+   muted, so the picture at least moves. Never reloads (that
+   would throw away the buffering and the trust this element
+   earned), never shows anything, and stops the moment the film
+   is playing or she has paused it herself. */
+function watchFilm(){
+  var tries = 0;
+  var reloaded = false;
+  function check(){
+    if (!filmScreen.classList.contains("active") || filmVideo.ended) return;
+    if (filmVideo.readyState >= 2) { filmScreen.classList.add("playing"); }
+    if (!filmVideo.paused && filmVideo.readyState >= 2) return;
+    if (filmVideo.dataset.userPaused) return;
+    if (filmVideo.currentTime > 0.25 && filmVideo.readyState >= 2) return;
+    tries++;
+    /* A stalled or failed load (a hung connection) gets one
+       fresh load of the same film, then muted play retries. */
+    if (!reloaded && tries >= 4 && filmVideo.readyState < 2) {
+      reloaded = true;
+      filmVideo.load();
+    }
+    if (filmVideo.paused) {
+      filmVideo.muted = true;
+      needsUnmute = true;
+      var p = filmVideo.play();
+      if (p && p.catch) { p.catch(function(){}); }
+    }
+    if (tries < 12) { setTimeout(check, 1200); }
+  }
+  setTimeout(check, 1200);
+}
+/* Unlock sound playback inside a tap she already makes — the
+   entry button, or a tap on a summary: play the loaded film
+   muted for an instant, then pause and rewind it. */
+function primeVideo(){
+  ensureAudio();
+  var stage = currentFilmStage;
+  if (primedStage === stage || filmStartedStages[stage] || filmCompletedStages[stage]) return;
+  primedStage = stage;
+  filmVideo.preload = "auto";
+  filmVideo.muted = true;
+  var p = filmVideo.play();
+  if (p && p.then) {
+    p.then(function(){
+      if (!filmStartedStages[stage]) {
+        filmVideo.pause();
+        try { filmVideo.currentTime = 0; } catch (e) {}
+        filmVideo.muted = false;
+      } else if (!needsUnmute) {
+        filmVideo.muted = false;
+      }
+    }).catch(function(){
+      if (!filmStartedStages[stage]) { primedStage = null; filmVideo.muted = false; }
+    });
+  } else {
+    filmVideo.pause();
+    filmVideo.muted = false;
+  }
+}
+function startFilmStage(stage){
+  /* A song that already finished never plays again in this
+     visit — the sequence only ever moves forward. */
+  if (filmStartedStages[stage] || filmCompletedStages[stage]) return;
+  filmStartedStages[stage] = true;
+  saveProgress(stage);
+  loadFilm(stage);
+  showOnly(filmScreen);
+  filmVideo.muted = false;
+  filmVideo.volume = 1;
+  var playPromise = filmVideo.play();
+  if (playPromise && playPromise.catch) {
+    playPromise.catch(function(){
+      /* Sound refused: play muted and turn the sound on with
+         her first tap anywhere — no button. */
+      needsUnmute = true;
+      filmVideo.muted = true;
+      var retry = filmVideo.play();
+      if (retry && retry.catch) { retry.catch(function(){}); }
+    });
+  }
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ filmScreen.classList.add("playing"); });
+  });
+  watchFilm();
+}
+/* Bkam starts the moment the Chapter 1 card is done — no
+   screen or delay between. */
+function startFilm(){
+  if (chapter1Timer !== null) { clearTimeout(chapter1Timer); chapter1Timer = null; }
+  startFilmStage("bkam");
+}
+function startBulletproof(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  startFilmStage("bulletproof");
+}
+function startTripod(){ startFilmStage("tripod"); }
+function startZerof(){ startFilmStage("zerof"); }
+
+document.getElementById("enter-btn").addEventListener("click", function(){
+  saveProgress("chapter1");
+  primeVideo();
+  document.getElementById("screen-entry").classList.remove("active");
+  document.getElementById("screen-chapter1").classList.add("active");
+  window.scrollTo(0, 0);
+  chapter1Timer = setTimeout(startFilm, 4000);
+});
+document.getElementById("screen-chapter1").addEventListener("click", function(){
+  primeVideo();
+  startFilm();
+});
+
+/* First tap anywhere after a muted start turns the sound on. */
+function unlockSound(event){
+  if (!needsUnmute) return;
+  /* Never start the loaded film behind a summary screen: a tap
+     there only completes the typing, and the next film starts
+     on its own when the summary is done. */
+  if (!filmScreen.classList.contains("active")) return;
+  needsUnmute = false;
+  if (event && event.target === filmVideo) { suppressVideoClick = true; }
+  filmVideo.muted = false;
+  filmVideo.volume = 1;
+  if (filmVideo.dataset.resumePaused) {
+    delete filmVideo.dataset.resumePaused;
+    try { filmVideo.currentTime = resumeT; } catch (e) {}
+  }
+  if (filmVideo.paused && !filmVideo.ended) {
+    var p = filmVideo.play();
+    if (p && p.catch) { p.catch(function(){}); }
+  }
+}
+document.addEventListener("pointerdown", unlockSound);
+document.addEventListener("keydown", unlockSound);
+
+filmVideo.addEventListener("click", function(){
+  if (suppressVideoClick) { suppressVideoClick = false; return; }
+  if (filmVideo.ended) return; /* the summary is on its way */
+  if (filmVideo.paused) { delete filmVideo.dataset.userPaused; delete filmVideo.dataset.resumePaused; filmVideo.muted = false; filmVideo.play(); } else if (filmVideo.readyState >= 2) { filmVideo.dataset.userPaused = "1"; filmVideo.pause(); } else { filmVideo.play(); }
+});
+/* A film resumed paused on reopen plays with sound on her
+   first tap anywhere on it — no button, no hint. */
+filmScreen.addEventListener("pointerdown", function(event){
+  if (!filmVideo.dataset.resumePaused || filmVideo.ended) return;
+  delete filmVideo.dataset.resumePaused;
+  needsUnmute = false;
+  if (event && event.target === filmVideo) { suppressVideoClick = true; }
+  filmVideo.muted = false;
+  filmVideo.volume = 1;
+  try { filmVideo.currentTime = resumeT; } catch (e) {}
+  var p = filmVideo.play();
+  if (p && p.catch) { p.catch(function(){}); }
+});
+/* ---------- Story summary: old typewriter ---------- */
+/* The exact summary text, typed letter by letter in blue on black
+   after the film ends, with a synthesized typewriter sound on every
+   keystroke and a soft bell + carriage return at each line end.
+   It runs over two pages: the first ends on "......" and then
+   turns on its own to the second page, where the closing line is
+   typed bigger and extra-bold. A tap while typing completes the
+   page at once; once the last page is done it holds about three
+   seconds, then moves on to the Bulletproof film by itself —
+   a tap during the hold starts the film immediately. */
+var SUMMARY_PAGES = [
+  [
+    "بعد ما كان الزعل مسيطر على حالتها، قررت إنها هتسيب التليفون وتفتح الدرج عشان تاخد حباية البلاسيبو.",
+    "رغم إنها كانت دايخة، حسستها إنها واعية وصاحية للي بيحصل حواليها.",
+    "وإنها مش مستنية الاهتمام من حد، ولا عايزاه أصلًا.",
+    "لأنها عارفة إن بعد الاهتمام ده كله، الناس بتبيع بعض ببلاش... مش بسعر حتى.",
+    "ده اللي حفزها تكتب أول فصل في القصة ......"
+  ],
+  [
+    "مش مستنيه حاجة من حد ومش عاوزه حد"
+  ]
+];
+var typewriterEl = document.getElementById("typewriter");
+var twLiveEls = [];
+var twCursor = document.createElement("span");
+twCursor.className = "tw-cursor";
+var twPage = 0;
+var twPages = SUMMARY_PAGES;
+var twLines = SUMMARY_PAGES[0];
+function twBuildPage(){
+  typewriterEl.textContent = "";
+  twLiveEls = [];
+  twLines.forEach(function(line){
+    var p = document.createElement("p");
+    p.className = "tw-line";
+    var ghost = document.createElement("span");
+    ghost.className = "tw-ghost";
+    ghost.textContent = line;
+    var live = document.createElement("span");
+    live.className = "tw-live";
+    p.appendChild(ghost);
+    p.appendChild(live);
+    typewriterEl.appendChild(p);
+    twLiveEls.push(live);
+  });
+}
+
+var audioCtx = null;
+var audioMaster = null;
+var noiseBuffer = null;
+function ensureAudio(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!audioCtx) {
+    audioCtx = new AC();
+    audioMaster = audioCtx.createGain();
+    audioMaster.gain.value = 0.9;
+    audioMaster.connect(audioCtx.destination);
+    var len = Math.floor(audioCtx.sampleRate * 0.5);
+    noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
+  }
+  if (audioCtx.state === "suspended") { audioCtx.resume(); }
+}
+function noiseBurst(duration, filterType, freqFrom, freqTo, peak, q){
+  if (!audioCtx || audioCtx.state !== "running") return;
+  var t = audioCtx.currentTime;
+  var src = audioCtx.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  var filter = audioCtx.createBiquadFilter();
+  filter.type = filterType;
+  filter.Q.value = q;
+  filter.frequency.setValueAtTime(freqFrom, t);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(freqTo, 40), t + duration);
+  var gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(peak, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioMaster);
+  src.start(t, Math.random() * 0.3);
+  src.stop(t + duration + 0.02);
+}
+function thump(freqFrom, freqTo, duration, peak){
+  if (!audioCtx || audioCtx.state !== "running") return;
+  var t = audioCtx.currentTime;
+  var osc = audioCtx.createOscillator();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freqFrom, t);
+  osc.frequency.exponentialRampToValueAtTime(freqTo, t + duration);
+  var gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(peak, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  osc.connect(gain);
+  gain.connect(audioMaster);
+  osc.start(t);
+  osc.stop(t + duration + 0.02);
+}
+function keySound(isSpace){
+  if (isSpace) {
+    noiseBurst(0.07, "lowpass", 650, 320, 0.16, 0.7);
+    thump(105, 62, 0.07, 0.1);
+  } else {
+    var f = 1650 + Math.random() * 950;
+    noiseBurst(0.045, "bandpass", f, f * 0.72, 0.2 + Math.random() * 0.07, 1.1);
+    thump(150 + Math.random() * 40, 78, 0.045, 0.09);
+  }
+}
+function bellSound(){
+  if (!audioCtx || audioCtx.state !== "running") return;
+  var t = audioCtx.currentTime;
+  [[1975, 0.055], [2960, 0.02]].forEach(function(part){
+    var osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = part[0];
+    var gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(part[1], t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+    osc.connect(gain);
+    gain.connect(audioMaster);
+    osc.start(t);
+    osc.stop(t + 0.85);
+  });
+}
+function carriageSound(){
+  bellSound();
+  setTimeout(function(){
+    noiseBurst(0.3, "bandpass", 850, 2350, 0.045, 2.2);
+  }, 90);
+  setTimeout(function(){
+    noiseBurst(0.06, "lowpass", 700, 300, 0.13, 0.7);
+    thump(120, 66, 0.07, 0.09);
+  }, 400);
+}
+
+var twTimer = null;
+var twAutoTimer = null;
+var twAdvanceTimer = null;
+var twLine = 0;
+var twChar = 0;
+var twTyping = false;
+var twDone = false;
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function twPlaceCursor(){
+  var idx = Math.min(twLine, twLines.length - 1);
+  twLiveEls[idx].appendChild(twCursor);
+}
+function twClear(){
+  if (twTimer !== null) { clearTimeout(twTimer); twTimer = null; }
+  if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  twLiveEls.forEach(function(el){ el.textContent = ""; });
+  twLine = 0;
+  twChar = 0;
+  twDone = false;
+  twPlaceCursor();
+}
+/* The page after the "......" turns by itself: hold a beat so the
+   dots land, then the carriage returns and the bold closing line
+   starts typing — no tap needed. And every summary, once its last
+   page is fully typed, holds about three seconds and then moves
+   the story on by itself: Bkam's summary to Bulletproof,
+   Bulletproof's to Tripod, Tripod's to Zero F, Zero F's to the
+   chapter summary, and the chapter summary to the countdown.
+   No tap, no button — a tap on a summary only completes the
+   typing, and the advance fires exactly once, for the summary
+   that scheduled it. */
+function twScheduleAutoTurn(){
+  if (twPage >= twPages.length - 1) {
+    var pages = twPages;
+    var advance = null;
+    if (pages === SUMMARY_PAGES) { advance = startBulletproof; }
+    else if (pages === BP_SUMMARY_PAGES) { advance = startTripod; }
+    else if (pages === TRIPOD_SUMMARY_PAGES) { advance = startZerof; }
+    else if (pages === ZEROF_SUMMARY_PAGES) { advance = showChapterSummary; }
+    else if (pages === CHAPTER_SUMMARY_PAGES) { advance = showCountdown; }
+    if (advance) {
+      if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); }
+      twAdvanceTimer = setTimeout(function(){
+        twAdvanceTimer = null;
+        if (twPages !== pages || !twDone) return;
+        advance();
+      }, 3000);
+    }
+    return;
+  }
+  if (twAutoTimer !== null) { clearTimeout(twAutoTimer); }
+  var fromPage = twPage;
+  twAutoTimer = setTimeout(function(){
+    twAutoTimer = null;
+    /* A tap may already have turned the page by hand; turning
+       again would run past the last page and blank the screen. */
+    if (twPage !== fromPage || !twDone) return;
+    carriageSound();
+    twStart(twPage + 1);
+  }, reducedMotion ? 3000 : 1900);
+}
+function twFinishAll(){
+  if (twTimer !== null) { clearTimeout(twTimer); twTimer = null; }
+  twLines.forEach(function(line, i){ twLiveEls[i].textContent = line; });
+  twLine = twLines.length - 1;
+  twChar = twLines[twLine].length;
+  twTyping = false;
+  twDone = true;
+  twPlaceCursor();
+  twScheduleAutoTurn();
+}
+function twStep(){
+  var line = twLines[twLine];
+  var ch = line.charAt(twChar);
+  twChar++;
+  /* Append to the line's single text node so Arabic letters keep
+     joining and shaping correctly as they appear. */
+  var live = twLiveEls[twLine];
+  if (live.firstChild && live.firstChild.nodeType === 3) {
+    live.firstChild.nodeValue += ch;
+  } else {
+    live.insertBefore(document.createTextNode(ch), twCursor);
+  }
+  keySound(ch === " ");
+  var delay = 52 + Math.random() * 46;
+  if (ch === " ") { delay = 38 + Math.random() * 26; }
+  if (ch === "،" || ch === ":") { delay = 330; }
+  if (ch === "." && line.charAt(twChar) !== ".") { delay = 430; }
+  if (twChar >= line.length) {
+    if (twLine >= twLines.length - 1) {
+      twTyping = false;
+      twDone = true;
+      twTimer = null;
+      twScheduleAutoTurn();
+      return;
+    }
+    carriageSound();
+    twLine++;
+    twChar = 0;
+    twPlaceCursor();
+    delay = 780;
+  }
+  twTimer = setTimeout(twStep, delay);
+}
+function twStart(page, pages, el){
+  ensureAudio();
+  if (pages) { twPages = pages; }
+  if (el) { typewriterEl = el; }
+  twPage = Math.min(page || 0, twPages.length - 1);
+  twLines = twPages[twPage];
+  typewriterEl.classList.toggle("bold-page", twPage > 0);
+  twBuildPage();
+  if (twPage > 0) {
+    typewriterEl.classList.remove("page-turn");
+    void typewriterEl.offsetWidth;
+    typewriterEl.classList.add("page-turn");
+  }
+  twClear();
+  if (reducedMotion) { twFinishAll(); return; }
+  twTyping = true;
+  twTimer = setTimeout(twStep, 650);
+}
+
+twBuildPage();
+twPlaceCursor();
+
+/* ---------- Bulletproof story summary: same typewriter ---------- */
+/* Typed in blue on black right after the film ends, exactly like
+   the Bkam summary. A tap while typing completes the text; once
+   it is done, Tripod starts by itself after a short hold. */
+var BP_SUMMARY_PAGES = [
+  [
+    "ويندي رغم ان الولد كان بيعمل كل حاجة عشان يبهرها وعشان يثبتلها انه بيحبها، هي كان عندها رؤية تانية: انها لو قربت منه واديتله فرصة هو ممكن يسيبها، فهي في المقابل مرضيتش تديله الفرصة دي عشان تحمي نفسها.",
+    "والناس اللي كانوا بيتريقوا عليها بقوا خايفين منها من الكلام اللي بيتقال عليها انها توكسيك وانها بتأذي اللي بيقرب منها، بس هي مجرد بتحمي نفسها مش اكتر من اللي حواليها."
+  ]
+];
+var summaryBpScreen = document.getElementById("screen-summary-bp");
+var summaryBpShown = false;
+function showBpSummary(){
+  if (summaryBpShown) return;
+  summaryBpShown = true;
+  saveProgress("summary-bp");
+  filmScreen.classList.remove("active");
+  summaryBpScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  /* Buffer Tripod into the same element while the summary types. */
+  loadFilm("tripod");
+  twStart(0, BP_SUMMARY_PAGES, document.getElementById("typewriter-bp"));
+}
+summaryBpScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    carriageSound();
+  }
+  /* Once typed, Tripod follows on its own — a tap here never
+     starts, restarts, or repeats a film. */
+});
+
+/* ---------- Tripod story summary: same typewriter ---------- */
+/* Typed in blue on black right after the film ends, exactly like
+   the summaries before it. A tap while typing completes the
+   text; once it is done, Zero F starts by itself. */
+var TRIPOD_SUMMARY_PAGES = [
+  [
+    "ويندي في المرحلة دي بدأت تفكر بجد تدي فرصة للولد، بعد ما كانت قافلة الباب تمامًا.",
+    "هي عارفة إن في مشاكل ممكن تحصل، وإنها لو وقعت في حالة نفسية وحشة هتدفنها جواها وتطلع منها لوحدها زي ما اتعودت، بس قالت هجرب ومش هخسر حاجة، ولو حست إن الموضوع هيضرها هتلحق نفسها قبل ما تغرق.",
+    "بس هي مش هتقبل أي حد، هي هتصفي وتختار أنضف ناس، لأنها بقت شايفة إن الدايرة اللي حواليها سامة، وإن صحابها كانوا بيشدوها لطريق يضرها ويفهموها مبادئ غلط، وهي مكنتش مدركة ده وقتها.",
+    "والولد لسه بيحاول ومفقدش الأمل، حتى لو هيمشي تسعين كيلو على رجليه عشان يوصلها، وهي واقفة ثابتة زي الترايبود، بتراقب من بعيد وبتقرر على مهلها.",
+    "هي فاقت لنفسها قبل ما تحبه، وعارفة إنهم ممكن ميتفقوش وإنه ممكن ميستحملش، فمش هتتسابق معاه في مين يبرر الأول، ومش هتبقى طول عمرها ماشية ع الفاضي ورا حد ممكن يكون بيلعب."
+  ]
+];
+var summaryTripodScreen = document.getElementById("screen-summary-tripod");
+var summaryTripodShown = false;
+function showTripodSummary(){
+  if (summaryTripodShown) return;
+  summaryTripodShown = true;
+  saveProgress("summary-tripod");
+  filmScreen.classList.remove("active");
+  summaryTripodScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  /* Buffer Zero F into the same element while the summary types. */
+  loadFilm("zerof");
+  twStart(0, TRIPOD_SUMMARY_PAGES, document.getElementById("typewriter-tripod"));
+}
+summaryTripodScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    carriageSound();
+  }
+});
+
+/* ---------- Zero F story summary: same typewriter ---------- */
+/* Typed in blue on black right after the film ends, exactly like
+   the summaries before it. A tap while typing completes the
+   text; once it is done, the Chapter 1 summary follows by itself. */
+var ZEROF_SUMMARY_PAGES = [
+  [
+    "ويندي وصلت لآخر مرحلة في الفصل ده: بقت منظمة، ومش فاضية لحد، ومش مستنية عطف من حد.",
+    "بقت تبعد عن المزيفين واللي بيقربوا عشان مصلحة، وشايفة تشغيل الدماغ اللي حواليها ومكبرة.",
+    "اللي أذوها علموها، فبقت تشكرهم من بعيد وتمشي.",
+    "بقت زيرو إف: صفر اهتمام، صفر ردة فعل، ودماغها عمرها ما صدت."
+  ]
+];
+var summaryZerofScreen = document.getElementById("screen-summary-zerof");
+var summaryZerofShown = false;
+function showZerofSummary(){
+  if (summaryZerofShown) return;
+  summaryZerofShown = true;
+  saveProgress("summary-zerof");
+  filmScreen.classList.remove("active");
+  summaryZerofScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  twStart(0, ZEROF_SUMMARY_PAGES, document.getElementById("typewriter-zerof"));
+}
+summaryZerofScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    twFinishAll();
+    carriageSound();
+  }
+});
+
+/* ---------- Chapter 1 summary: same typewriter ---------- */
+/* The short recap of the whole chapter, typed the same way. A
+   tap while typing completes the text; once it is done, the
+   Chapter 2 countdown follows by itself. */
+var CHAPTER_SUMMARY_PAGES = [
+  [
+    "في أول فصل، ويندي كانت زعلانة فخدت حباية البلاسيبو، فشافت الناس بتبيع بعض ببلاش وقررت تكتب قصتها.",
+    "لبست بولت بروف وبقت باردة قدام أي موقف، ومرضيتش تدي فرصة للولد اللي بيحبها عشان تحمي نفسها، فبقى الناس خايفين منها وبيقولوا عليها توكسيك وهي بس بتحمي نفسها.",
+    "بقت ثابتة زي الترايبود، وفكرت تدي فرصة بس على مهلها ومن غير ما تغرق.",
+    "وفي الآخر بقت زيرو إف: منظمة، مش فاضية لحد، وبعيدة عن المزيفين، ومفيش حاجة بتأثر فيها."
+  ]
+];
+var summaryChapterScreen = document.getElementById("screen-summary-chapter");
+var summaryChapterShown = false;
+function showChapterSummary(){
+  if (summaryChapterShown) return;
+  summaryChapterShown = true;
+  saveProgress("summary-chapter");
+  summaryZerofScreen.classList.remove("active");
+  summaryChapterScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  twStart(0, CHAPTER_SUMMARY_PAGES, document.getElementById("typewriter-chapter"));
+}
+summaryChapterScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    twFinishAll();
+    carriageSound();
+  }
+});
+
+/* ---------- Chapter 2 countdown ---------- */
+/* Chapter 2 opens 25 December 2027 at midnight Cairo time
+   (UTC+2 in December) — a year on, the same gift day. The count
+   clamps at zero; once the moment has passed it stays at zero
+   with a note that the chapter is near — no Chapter 2 content
+   lives here yet. */
+var countdownScreen = document.getElementById("screen-countdown");
+var countdownShown = false;
+var countdownTimer = null;
+var CHAPTER2_AT = Date.parse("2027-12-25T00:00:00+02:00");
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function updateCountdown(){
+  var left = CHAPTER2_AT - Date.now();
+  if (left <= 0) {
+    document.getElementById("cd-days").textContent = "00";
+    document.getElementById("cd-hours").textContent = "00";
+    document.getElementById("cd-mins").textContent = "00";
+    document.getElementById("cd-secs").textContent = "00";
+    document.getElementById("cd-note").textContent = "الشابتر قرب… خليكي قريبة";
+    return;
+  }
+  var secs = Math.floor(left / 1000);
+  document.getElementById("cd-days").textContent = pad2(Math.floor(secs / 86400));
+  document.getElementById("cd-hours").textContent = pad2(Math.floor(secs % 86400 / 3600));
+  document.getElementById("cd-mins").textContent = pad2(Math.floor(secs % 3600 / 60));
+  document.getElementById("cd-secs").textContent = pad2(secs % 60);
+}
+function showCountdown(){
+  if (countdownShown) return;
+  countdownShown = true;
+  saveProgress("countdown");
+  summaryChapterScreen.classList.remove("active");
+  countdownScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  updateCountdown();
+  if (countdownTimer === null) {
+    countdownTimer = setInterval(updateCountdown, 1000);
+  }
+}
+/* Replay Chapter 1: forget the saved point and return to the
+   homepage with every flag reset, exactly like a first visit. */
+document.getElementById("replay-btn").addEventListener("click", function(){
+  clearProgress();
+  window.location.reload();
+});
+
+/* The moment a film really plays, show it. */
+filmVideo.addEventListener("playing", function(){
+  filmScreen.classList.add("playing");
+});
+/* While a film is on screen, keep its saved second fresh (at
+   most every two seconds) so a reopen resumes where she left
+   off. Priming plays the loaded film for an instant while a
+   summary is up; the film screen is not active then, so it can
+   never overwrite the save. */
+var lastFilmSave = 0;
+filmVideo.addEventListener("timeupdate", function(){
+  if (!filmScreen.classList.contains("active") || filmVideo.ended) return;
+  var now = Date.now();
+  if (now - lastFilmSave < 2000) return;
+  lastFilmSave = now;
+  saveProgress(currentFilmStage, filmVideo.currentTime);
+});
+/* Any tap also wakes the typewriter sound, so a summary resumed
+   on reopen finds its voice from her first touch. */
+document.addEventListener("pointerdown", function(){ ensureAudio(); });
+
+var summaryShown = false;
+function showSummary(){
+  if (summaryShown) return;
+  summaryShown = true;
+  saveProgress("summary");
+  filmScreen.classList.remove("active");
+  summaryScreen.classList.add("active");
+  window.scrollTo(0, 0);
+  /* Buffer Bulletproof into the same element while the
+     summary types, so it can follow on its own. */
+  loadFilm("bulletproof");
+  twStart();
+}
+filmVideo.addEventListener("ended", function(){
+  /* Only the film actually on screen can end the sequence step,
+     and only once: a stray "ended" from priming or a background
+     play behind a summary must never skip or repeat a song. */
+  if (!filmScreen.classList.contains("active")) return;
+  var stage = currentFilmStage;
+  if (filmCompletedStages[stage]) return;
+  filmCompletedStages[stage] = true;
+  var next = {
+    "bkam": showSummary,
+    "bulletproof": showBpSummary,
+    "tripod": showTripodSummary,
+    "zerof": showZerofSummary
+  }[stage];
+  if (next) { setTimeout(next, 700); }
+});
+summaryScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    /* On the first page the auto-turn brings its own carriage
+       sound; only sound it here on the last page. Completing
+       the last page starts the three-second hold before the
+       film follows on its own. */
+    if (twPage >= SUMMARY_PAGES.length - 1) { carriageSound(); }
+  }
+  /* The page turn and the Bulletproof film both follow on
+     their own; a tap here only completes the typing. */
+});
+
+/* ---------- Resume where this browser stopped ---------- */
+/* Runs once on load. Every screen before the saved one is marked
+   done so the sequence continues from there untouched. A film
+   resumes paused at its saved second with its frame showing —
+   her first tap on it plays it with sound, like pausing and
+   returning, with no button or hint. A summary retypes from its
+   first letter, buffering the next film into the same element.
+   A finished chapter opens straight on the countdown. */
+function showOnly(screen){
+  document.querySelectorAll(".screen").forEach(function(el){
+    el.classList.toggle("active", el === screen);
+  });
+  window.scrollTo(0, 0);
+}
+function resumeFilm(stage, t){
+  loadFilm(stage);
+  filmStartedStages[stage] = true;
+  resumeT = (t > 2) ? t : 0;
+  showOnly(filmScreen);
+  filmScreen.classList.add("playing");
+  filmVideo.dataset.resumePaused = "1";
+  /* Show a real frame, never the black first one: park on the
+     title card when resuming from the top, and let the picture
+     move muted if the browser allows it. Her first tap then
+     restarts the film with sound from the saved second. */
+  var seek = function(){
+    var poster = resumeT > 0 ? resumeT : 1.2;
+    if (filmVideo.duration && poster < filmVideo.duration - 2) {
+      try { filmVideo.currentTime = poster; } catch (e) {}
+    }
+    filmVideo.muted = true;
+    needsUnmute = true;
+    var p = filmVideo.play();
+    if (p && p.catch) { p.catch(function(){}); }
+  };
+  if (filmVideo.readyState >= 1) { seek(); }
+  else { filmVideo.addEventListener("loadedmetadata", seek, {once: true}); }
+  watchFilm();
+}
+(function resumeProgress(){
+  var saved = loadProgress();
+  if (!saved) return;
+  var order = ["chapter1", "bkam", "summary", "bulletproof", "summary-bp",
+    "tripod", "summary-tripod", "zerof", "summary-zerof", "summary-chapter",
+    "countdown"];
+  var idx = order.indexOf(saved.stage);
+  if (idx < 0) return;
+  var t = typeof saved.t === "number" ? saved.t : 0;
+  ["bkam", "bulletproof", "tripod", "zerof"].forEach(function(stage){
+    if (idx >= order.indexOf(stage)) { filmStartedStages[stage] = true; }
+    if (idx > order.indexOf(stage)) { filmCompletedStages[stage] = true; }
+  });
+  if (idx >= order.indexOf("summary")) { summaryShown = true; }
+  if (idx >= order.indexOf("summary-bp")) { summaryBpShown = true; }
+  if (idx >= order.indexOf("summary-tripod")) { summaryTripodShown = true; }
+  if (idx >= order.indexOf("summary-zerof")) { summaryZerofShown = true; }
+  if (idx >= order.indexOf("summary-chapter")) { summaryChapterShown = true; }
+
+  switch (saved.stage) {
+    case "chapter1":
+      showOnly(document.getElementById("screen-chapter1"));
+      chapter1Timer = setTimeout(startFilm, 4000);
+      break;
+    case "bkam":
+      resumeFilm("bkam", t);
+      break;
+    case "summary":
+      showOnly(summaryScreen);
+      loadFilm("bulletproof");
+      twStart();
+      break;
+    case "bulletproof":
+      resumeFilm("bulletproof", t);
+      break;
+    case "summary-bp":
+      showOnly(summaryBpScreen);
+      loadFilm("tripod");
+      twStart(0, BP_SUMMARY_PAGES, document.getElementById("typewriter-bp"));
+      break;
+    case "tripod":
+      resumeFilm("tripod", t);
+      break;
+    case "summary-tripod":
+      showOnly(summaryTripodScreen);
+      loadFilm("zerof");
+      twStart(0, TRIPOD_SUMMARY_PAGES, document.getElementById("typewriter-tripod"));
+      break;
+    case "zerof":
+      resumeFilm("zerof", t);
+      break;
+    case "summary-zerof":
+      showOnly(summaryZerofScreen);
+      twStart(0, ZEROF_SUMMARY_PAGES, document.getElementById("typewriter-zerof"));
+      break;
+    case "summary-chapter":
+      showOnly(summaryChapterScreen);
+      twStart(0, CHAPTER_SUMMARY_PAGES, document.getElementById("typewriter-chapter"));
+      break;
+    case "countdown":
+      showOnly(countdownScreen);
+      countdownShown = false; /* let showCountdown arm the timer */
+      showCountdown();
+      break;
+  }
+})();
+</script>
+</body>
+</html>
