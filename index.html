@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="asset1.webp">
+<link rel="preload" as="image" href="asset2.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="asset4.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="asset3.webp">
 <style>
   :root{
     --bg:#04060f; --ink:#eef2ff;
@@ -131,7 +133,22 @@
   #screen-film{position:relative;overflow:hidden;background:#000}
   #screen-film.active{animation:none}
   #film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .6s ease}
+  @media (max-aspect-ratio:4/3){
+    #film-video{object-fit:contain}
+  }
   #screen-film.playing #film-video{opacity:1}
+  .unmute-hint{
+    position:fixed;z-index:15;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%);pointer-events:none;direction:ltr;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 15px;border-radius:99px;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(10,14,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:rgba(238,242,255,.92);font-family:"Marcellus",serif;font-size:.82rem;letter-spacing:.06em;
+    opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;
+  }
+  .unmute-hint svg{width:15px;height:15px;flex:none}
+  #screen-film.active.is-muted .unmute-hint{opacity:1;visibility:visible}
   /* The other three films reuse this same screen and the same
      video element (see the script): one element that has already
      played with sound is the one browsers let keep playing. */
@@ -210,13 +227,18 @@
   .fs-btn:hover{opacity:1;border-color:rgba(159,212,255,.65);color:#fff;background:rgba(16,24,52,.68)}
   .fs-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px;opacity:1}
   .fs-btn[hidden]{display:none}
+  @media (max-width:420px){
+    .replay-btn,.fs-btn{font-size:.76rem;padding:0 11px;min-height:36px;top:calc(12px + env(safe-area-inset-top,0px))}
+    .replay-btn{inset-inline-start:12px}
+    .fs-btn{inset-inline-end:12px}
+  }
   /* ---------- Story summary: typewriter ---------- */
   /* After the film, the story is typed out in cube blue on black,
      letter by letter, like an old typewriter. Amiri gives the
      old-print feel; a hidden ghost of each line reserves its exact
      wrapped height so the block never jumps while typing. */
-  #screen-summary,#screen-summary-bp,#screen-summary-tripod,#screen-summary-zerof,#screen-summary-chapter{background:#000;cursor:pointer}
-  #screen-summary.active,#screen-summary-bp.active,#screen-summary-tripod.active,#screen-summary-zerof.active,#screen-summary-chapter.active{animation:fadeIn 1.2s ease both}
+  #screen-summary,#screen-summary-bp,#screen-summary-tripod,#screen-summary-zerof{background:#000;cursor:pointer}
+  #screen-summary.active,#screen-summary-bp.active,#screen-summary-tripod.active,#screen-summary-zerof.active{animation:fadeIn 1.2s ease both}
   .summary-inner{
     min-height:100svh;display:flex;align-items:center;justify-content:center;
     padding:calc(68px + env(safe-area-inset-top,0px)) 24px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -315,6 +337,12 @@
 <!-- ============ FILMS (one element, four songs) ============ -->
 <section id="screen-film" class="screen" aria-label="فيلم بكام">
   <video id="film-video" src="bkam.mp4" playsinline preload="metadata"></video>
+  <div class="unmute-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/>
+    </svg>
+    <span>Tap for sound</span>
+  </div>
 </section>
 
 <!-- ============ STORY SUMMARY (TYPEWRITER) ============ -->
@@ -349,13 +377,12 @@
   </div>
 </section>
 
-<!-- ============ CHAPTER 1 SUMMARY (TYPEWRITER) ============ -->
-<section id="screen-summary-chapter" class="screen" aria-label="ملخص شابتر 1">
-  <div class="summary-inner">
-    <div class="typewriter" id="typewriter-chapter" aria-hidden="true"></div>
-    <p class="sr-only">في أول فصل، ويندي كانت زعلانة فخدت حباية البلاسيبو، فشافت الناس بتبيع بعض ببلاش وقررت تكتب قصتها. لبست بولت بروف وبقت باردة قدام أي موقف، ومرضيتش تدي فرصة للولد اللي بيحبها عشان تحمي نفسها، فبقى الناس خايفين منها وبيقولوا عليها توكسيك وهي بس بتحمي نفسها. بقت ثابتة زي الترايبود، وفكرت تدي فرصة بس على مهلها ومن غير ما تغرق. وفي الآخر بقت زيرو إف: منظمة، مش فاضية لحد، وبعيدة عن المزيفين، ومفيش حاجة بتأثر فيها.</p>
-  </div>
-</section>
+<!-- Chapter 1 recap text (reserved for Chapter 2 opener):
+  "في أول فصل، ويندي كانت زعلانة فخدت حباية البلاسيبو، فشافت الناس بتبيع بعض ببلاش وقررت تكتب قصتها.
+   لبست بولت بروف وبقت باردة قدام أي موقف، ومرضيتش تدي فرصة للولد اللي بيحبها عشان تحمي نفسها، فبقى الناس خايفين منها وبيقولوا عليها توكسيك وهي بس بتحمي نفسها.
+   بقت ثابتة زي الترايبود، وفكرت تدي فرصة بس على مهلها ومن غير ما تغرق.
+   وفي الآخر بقت زيرو إف: منظمة، مش فاضية لحد، وبعيدة عن المزيفين، ومفيش حاجة بتأثر فيها."
+-->
 
 <!-- ============ CHAPTER 2 COUNTDOWN ============ -->
 <section id="screen-countdown" class="screen" aria-label="Chapter 2 Countdown">
@@ -481,6 +508,7 @@ function watchFilm(){
     if (filmVideo.paused) {
       filmVideo.muted = true;
       needsUnmute = true;
+      filmScreen.classList.add("is-muted");
       var p = filmVideo.play();
       if (p && p.catch) { p.catch(function(){}); }
     }
@@ -526,20 +554,23 @@ function startFilmStage(stage){
   showOnly(filmScreen);
   filmVideo.muted = false;
   filmVideo.volume = 1;
+  needsUnmute = false;
+  filmScreen.classList.remove("is-muted");
   var playPromise = filmVideo.play();
   if (playPromise && playPromise.catch) {
     playPromise.catch(function(){
       /* Sound refused: play muted and turn the sound on with
-         her first tap anywhere — no button. */
+         her first tap anywhere. */
       needsUnmute = true;
+      filmScreen.classList.add("is-muted");
       filmVideo.muted = true;
       var retry = filmVideo.play();
       if (retry && retry.catch) { retry.catch(function(){}); }
     });
   }
-  requestAnimationFrame(function(){
-    requestAnimationFrame(function(){ filmScreen.classList.add("playing"); });
-  });
+  if (filmVideo.readyState >= 2) {
+    filmScreen.classList.add("playing");
+  }
   watchFilm();
 }
 /* Bkam starts the moment the Chapter 1 card is done — no
@@ -576,6 +607,7 @@ function unlockSound(event){
      on its own when the summary is done. */
   if (!filmScreen.classList.contains("active")) return;
   needsUnmute = false;
+  filmScreen.classList.remove("is-muted");
   if (event && event.target === filmVideo) { suppressVideoClick = true; }
   filmVideo.muted = false;
   filmVideo.volume = 1;
@@ -594,7 +626,7 @@ document.addEventListener("keydown", unlockSound);
 filmVideo.addEventListener("click", function(){
   if (suppressVideoClick) { suppressVideoClick = false; return; }
   if (filmVideo.ended) return; /* the summary is on its way */
-  if (filmVideo.paused) { delete filmVideo.dataset.userPaused; delete filmVideo.dataset.resumePaused; filmVideo.muted = false; filmVideo.play(); } else if (filmVideo.readyState >= 2) { filmVideo.dataset.userPaused = "1"; filmVideo.pause(); } else { filmVideo.play(); }
+  if (filmVideo.paused) { delete filmVideo.dataset.userPaused; delete filmVideo.dataset.resumePaused; needsUnmute = false; filmScreen.classList.remove("is-muted"); filmVideo.muted = false; filmVideo.play(); } else if (filmVideo.readyState >= 2) { filmVideo.dataset.userPaused = "1"; filmVideo.pause(); } else { filmVideo.play(); }
 });
 /* A film resumed paused on reopen plays with sound on her
    first tap anywhere on it — no button, no hint. */
@@ -602,6 +634,7 @@ filmScreen.addEventListener("pointerdown", function(event){
   if (!filmVideo.dataset.resumePaused || filmVideo.ended) return;
   delete filmVideo.dataset.resumePaused;
   needsUnmute = false;
+  filmScreen.classList.remove("is-muted");
   if (event && event.target === filmVideo) { suppressVideoClick = true; }
   filmVideo.muted = false;
   filmVideo.volume = 1;
@@ -787,7 +820,6 @@ function twScheduleAutoTurn(){
     else if (pages === BP_SUMMARY_PAGES) { advance = startTripod; }
     else if (pages === TRIPOD_SUMMARY_PAGES) { advance = startZerof; }
     else if (pages === ZEROF_SUMMARY_PAGES) { advance = showCountdown; }
-    else if (pages === CHAPTER_SUMMARY_PAGES) { advance = showCountdown; }
     if (advance) {
       if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); }
       twAdvanceTimer = setTimeout(function(){
@@ -989,46 +1021,11 @@ summaryZerofScreen.addEventListener("click", function(){
   }
 });
 
-/* ---------- Chapter 1 summary: same typewriter ---------- */
-/* The short recap of the whole chapter, typed the same way. A
-   tap while typing completes the text; once it is done, the
-   Chapter 2 countdown follows by itself. */
-var CHAPTER_SUMMARY_PAGES = [
-  [
-    "في أول فصل، ويندي كانت زعلانة فخدت حباية البلاسيبو، فشافت الناس بتبيع بعض ببلاش وقررت تكتب قصتها.",
-    "لبست بولت بروف وبقت باردة قدام أي موقف، ومرضيتش تدي فرصة للولد اللي بيحبها عشان تحمي نفسها، فبقى الناس خايفين منها وبيقولوا عليها توكسيك وهي بس بتحمي نفسها.",
-    "بقت ثابتة زي الترايبود، وفكرت تدي فرصة بس على مهلها ومن غير ما تغرق.",
-    "وفي الآخر بقت زيرو إف: منظمة، مش فاضية لحد، وبعيدة عن المزيفين، ومفيش حاجة بتأثر فيها."
-  ]
-];
-var summaryChapterScreen = document.getElementById("screen-summary-chapter");
-var summaryChapterShown = false;
-function showChapterSummary(){
-  if (summaryChapterShown) return;
-  summaryChapterShown = true;
-  saveProgress("summary-chapter");
-  summaryZerofScreen.classList.remove("active");
-  summaryChapterScreen.classList.add("active");
-  window.scrollTo(0, 0);
-  twStart(0, CHAPTER_SUMMARY_PAGES, document.getElementById("typewriter-chapter"));
-}
-summaryChapterScreen.addEventListener("click", function(){
-  ensureAudio();
-  if (twTyping) {
-    twFinishAll();
-    carriageSound();
-  } else if (twDone && twPages === CHAPTER_SUMMARY_PAGES) {
-    if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
-    showCountdown();
-  }
-});
-
 /* ---------- Chapter 2 countdown ---------- */
-/* Chapter 2 opens 25 December 2027 at midnight Cairo time
-   (UTC+2 in December) — a year on, the same gift day. The count
-   clamps at zero; once the moment has passed it stays at zero
-   with a note that the chapter is near — no Chapter 2 content
-   lives here yet. */
+/* Chapter 2 opens 28 December 2026 at midnight Cairo time
+   (UTC+2 in December). The count clamps at zero; once the
+   moment has passed it stays at zero with a note that the
+   chapter is near — no Chapter 2 content lives here yet. */
 var countdownScreen = document.getElementById("screen-countdown");
 var countdownShown = false;
 var countdownTimer = null;
@@ -1055,7 +1052,6 @@ function showCountdown(){
   countdownShown = true;
   saveProgress("countdown");
   summaryZerofScreen.classList.remove("active");
-  summaryChapterScreen.classList.remove("active");
   countdownScreen.classList.add("active");
   window.scrollTo(0, 0);
   updateCountdown();
@@ -1174,6 +1170,7 @@ function resumeFilm(stage, t){
     }
     filmVideo.muted = true;
     needsUnmute = true;
+    filmScreen.classList.add("is-muted");
     var p = filmVideo.play();
     if (p && p.catch) { p.catch(function(){}); }
   };
@@ -1198,7 +1195,6 @@ function resumeFilm(stage, t){
   if (idx >= order.indexOf("summary-bp")) { summaryBpShown = true; }
   if (idx >= order.indexOf("summary-tripod")) { summaryTripodShown = true; }
   if (idx >= order.indexOf("summary-zerof")) { summaryZerofShown = true; }
-  if (idx >= order.indexOf("summary-chapter")) { summaryChapterShown = true; }
 
   switch (saved.stage) {
     case "chapter1":
