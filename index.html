@@ -497,7 +497,7 @@
   <div class="cd-inner">
     <h2 class="cd-title" dir="ltr" lang="en">Chapter 2</h2>
     <div class="cd-rule" aria-hidden="true"></div>
-    <p class="cd-note" id="cd-note" dir="ltr" lang="en">Opens December 28, 2026 at midnight Cairo time</p>
+    <p class="cd-note" id="cd-note" dir="ltr" lang="en">Opens December 27, 2026 at 8:00 PM Cairo time</p>
     <div class="cd-grid" dir="ltr" role="timer" aria-label="Time remaining until Chapter 2">
       <div class="cd-cell cd-blue"><span class="cd-num" id="cd-days">00</span><span class="cd-label" lang="en">Days</span></div>
       <span class="cd-sep cd-blue" aria-hidden="true">:</span>
@@ -1354,7 +1354,7 @@ document.addEventListener("keydown", function(e){
 });
 
 /* ---------- Chapter 2 countdown ---------- */
-/* Chapter 2 opens 28 December 2026 at midnight Cairo time
+/* Chapter 2 opens 27 December 2026 at 8:00 PM Cairo time
    (UTC+2 in December). The count clamps at zero; once the
    moment has passed it stays at zero with a note that the
    chapter is near — no Chapter 2 content lives here yet. */
@@ -1362,7 +1362,7 @@ var countdownScreen = document.getElementById("screen-countdown");
 var chapter2EntryScreen = document.getElementById("screen-chapter2-entry");
 var countdownShown = false;
 var countdownTimer = null;
-var CHAPTER2_AT = Date.parse("2026-12-28T00:00:00+02:00");
+var CHAPTER2_AT = Date.parse("2026-12-27T20:00:00+02:00");
 function showChapter2Entry(){
   if (countdownTimer !== null) { clearInterval(countdownTimer); countdownTimer = null; }
   showOnly(chapter2EntryScreen);
