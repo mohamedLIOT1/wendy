@@ -228,15 +228,17 @@
   }
   .ch-menu-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
   .ch-menu-dropdown{
-    display:none;flex-direction:column;gap:4px;min-width:152px;margin-top:8px;padding:6px;
+    display:none;flex-direction:column;gap:4px;min-width:190px;margin-top:8px;padding:6px;
     border-radius:14px;border:1px solid rgba(255,255,255,.18);
-    background:rgba(10,14,30,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    background:rgba(10,14,30,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     box-shadow:0 12px 32px rgba(0,0,0,.6);
   }
   .ch-menu-dropdown.open{display:flex;animation:fadeIn .2s ease both}
+  .ch-menu-group{display:flex;flex-direction:column}
+  .ch-menu-row{display:flex;align-items:center;gap:4px}
   .ch-menu-item{
-    width:100%;min-height:38px;padding:8px 14px;border:none;border-radius:10px;
-    background:transparent;color:rgba(238,242,255,.9);text-align:left;cursor:pointer;
+    flex:1;min-height:38px;padding:8px 12px;border:none;border-radius:10px;
+    background:transparent;color:rgba(238,242,255,.92);text-align:left;cursor:pointer;
     font-family:"Marcellus",serif;font-size:.9rem;letter-spacing:.06em;
     transition:background .2s ease,color .2s ease;
     -webkit-tap-highlight-color:transparent;
@@ -245,6 +247,33 @@
   .ch-menu-item.ch-item-1:hover{background:rgba(87,215,255,.16);color:#8fe4ff}
   .ch-menu-item.ch-item-2:hover{background:rgba(255,46,77,.18);color:#ff8fa5}
   .ch-menu-item:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+  .ch-menu-arrow{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:32px;height:32px;min-height:32px;padding:0;border:none;border-radius:8px;
+    background:transparent;color:rgba(238,242,255,.68);cursor:pointer;flex:none;
+    transition:background .2s ease,color .2s ease,transform .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ch-menu-arrow svg{width:14px;height:14px;transition:transform .2s ease}
+  .ch-menu-arrow:hover{background:rgba(255,255,255,.1);color:#fff}
+  .ch-menu-arrow[aria-expanded="true"] svg{transform:rotate(90deg)}
+  .ch-submenu{
+    display:none;flex-direction:column;gap:2px;margin:2px 0 6px 10px;padding-left:8px;
+    border-left:1px solid rgba(255,255,255,.14);
+  }
+  .ch-submenu.open{display:flex;animation:fadeIn .18s ease both}
+  .ch-submenu.ch-sub-1{border-left-color:rgba(87,215,255,.45)}
+  .ch-submenu.ch-sub-2{border-left-color:rgba(255,46,77,.5)}
+  .ch-song-item{
+    width:100%;min-height:32px;padding:5px 10px;border:none;border-radius:8px;
+    background:transparent;color:rgba(238,242,255,.78);text-align:left;cursor:pointer;
+    font-family:"Marcellus",serif;font-size:.82rem;letter-spacing:.05em;
+    transition:background .2s ease,color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ch-sub-1 .ch-song-item:hover{background:rgba(87,215,255,.16);color:#8fe4ff}
+  .ch-sub-2 .ch-song-item:hover{background:rgba(255,46,77,.18);color:#ff8fa5}
+  .ch-song-item:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:1px}
   @media (max-width:420px){
     .ch-menu-wrap{top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:12px}
     .ch-menu-btn{width:38px;height:38px;min-height:38px}
@@ -579,8 +608,34 @@
       </svg>
     </button>
     <div class="ch-menu-dropdown" id="ch-menu-dropdown" role="menu">
-      <button class="ch-menu-item ch-item-1" id="ch-menu-ch1" type="button" role="menuitem">Chapter 1</button>
-      <button class="ch-menu-item ch-item-2" id="ch-menu-ch2" type="button" role="menuitem">Chapter 2</button>
+      <div class="ch-menu-group">
+        <div class="ch-menu-row">
+          <button class="ch-menu-item ch-item-1" id="ch-menu-ch1" type="button" role="menuitem">Chapter 1</button>
+          <button class="ch-menu-arrow" id="ch-arrow-ch1" type="button" aria-label="Chapter 1 songs" aria-expanded="false" aria-controls="ch-sub-ch1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="ch-submenu ch-sub-1" id="ch-sub-ch1" role="group" aria-label="Chapter 1 songs">
+          <button class="ch-song-item" type="button" data-song="bkam">Bkam</button>
+          <button class="ch-song-item" type="button" data-song="bulletproof">Bulletproof</button>
+          <button class="ch-song-item" type="button" data-song="tripod">Tripod</button>
+          <button class="ch-song-item" type="button" data-song="zerof">Zero F</button>
+        </div>
+      </div>
+      <div class="ch-menu-group">
+        <div class="ch-menu-row">
+          <button class="ch-menu-item ch-item-2" id="ch-menu-ch2" type="button" role="menuitem">Chapter 2</button>
+          <button class="ch-menu-arrow" id="ch-arrow-ch2" type="button" aria-label="Chapter 2 songs" aria-expanded="false" aria-controls="ch-sub-ch2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="ch-submenu ch-sub-2" id="ch-sub-ch2" role="group" aria-label="Chapter 2 songs">
+          <button class="ch-song-item" type="button" data-song="copycats">KopyKats</button>
+          <button class="ch-song-item" type="button" data-song="breakdance">Breakdance</button>
+          <button class="ch-song-item" type="button" data-song="ch2song3">Msh True</button>
+          <button class="ch-song-item" type="button" data-song="ch2song4">Placebo</button>
+        </div>
+      </div>
     </div>
   </div>
   <div class="cd-inner">
@@ -617,9 +672,9 @@ var FILMS = {
   "bulletproof": {src: "bulletproof.mp4", label: "فيلم Bulletproof"},
   "tripod":      {src: "tripod.mp4",      label: "فيلم Tripod"},
   "zerof":       {src: "zerof.mp4",       label: "فيلم Zero F"},
-  "copycats":    {src: "copycats.mp4",    label: "فيلم Copycats"},
+  "copycats":    {src: "copycats.mp4",    label: "فيلم KopyKats"},
   "breakdance":  {src: "breakdance.mp4",  label: "فيلم Breakdance"},
-  "ch2song3":    {src: "ch2-song3.mp4",   label: "الفيلم الثالث"},
+  "ch2song3":    {src: "ch2-song3.mp4",   label: "فيلم Msh True"},
   "ch2song4":    {src: "placebo.mp4",     label: "فيلم Placebo"}
 };
 
@@ -1321,14 +1376,81 @@ function showChapter3Countdown(){
 var chMenuWrap = document.getElementById("ch-menu-wrap");
 var chMenuBtn = document.getElementById("ch-menu-btn");
 var chMenuDropdown = document.getElementById("ch-menu-dropdown");
+var chArrow1 = document.getElementById("ch-arrow-ch1");
+var chArrow2 = document.getElementById("ch-arrow-ch2");
+var chSub1 = document.getElementById("ch-sub-ch1");
+var chSub2 = document.getElementById("ch-sub-ch2");
+function setSubmenu(arrow, sub, open){
+  sub.classList.toggle("open", open);
+  arrow.setAttribute("aria-expanded", open ? "true" : "false");
+}
 function closeChMenu(){
   chMenuDropdown.classList.remove("open");
   chMenuBtn.setAttribute("aria-expanded", "false");
+  setSubmenu(chArrow1, chSub1, false);
+  setSubmenu(chArrow2, chSub2, false);
+}
+function jumpToSong(stage){
+  ensureAudio();
+  if (twTimer !== null) { clearTimeout(twTimer); twTimer = null; }
+  if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  if (chapter1Timer !== null) { clearTimeout(chapter1Timer); chapter1Timer = null; }
+  if (chapter2Timer !== null) { clearTimeout(chapter2Timer); chapter2Timer = null; }
+  if (countdownTimer !== null) { clearInterval(countdownTimer); countdownTimer = null; }
+  if (countdownCh3Timer !== null) { clearInterval(countdownCh3Timer); countdownCh3Timer = null; }
+  var stageOrder = ["bkam", "bulletproof", "tripod", "zerof", "copycats", "breakdance", "ch2song3", "ch2song4"];
+  var startIdx = stageOrder.indexOf(stage);
+  if (startIdx >= 0) {
+    for (var i = startIdx; i < stageOrder.length; i++) {
+      delete filmStartedStages[stageOrder[i]];
+      delete filmCompletedStages[stageOrder[i]];
+    }
+  }
+  summaryShown = false;
+  summaryBpShown = false;
+  summaryTripodShown = false;
+  summaryZerofShown = false;
+  summaryCopycatsShown = false;
+  summaryBreakdanceShown = false;
+  summaryCh2s3Shown = false;
+  countdownShown = false;
+  countdownCh3Shown = false;
+  closeChMenu();
+  if (currentFilmStage === stage) {
+    /* Force a clean rewind when replaying the same film element. */
+    try { filmVideo.currentTime = 0; } catch (e) {}
+    delete filmVideo.dataset.userPaused;
+    delete filmVideo.dataset.resumePaused;
+  }
+  startFilmStage(stage);
 }
 chMenuBtn.addEventListener("click", function(e){
   e.stopPropagation();
   var open = chMenuDropdown.classList.toggle("open");
   chMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (!open) {
+    setSubmenu(chArrow1, chSub1, false);
+    setSubmenu(chArrow2, chSub2, false);
+  }
+});
+chArrow1.addEventListener("click", function(e){
+  e.stopPropagation();
+  var willOpen = !chSub1.classList.contains("open");
+  setSubmenu(chArrow2, chSub2, false);
+  setSubmenu(chArrow1, chSub1, willOpen);
+});
+chArrow2.addEventListener("click", function(e){
+  e.stopPropagation();
+  var willOpen = !chSub2.classList.contains("open");
+  setSubmenu(chArrow1, chSub1, false);
+  setSubmenu(chArrow2, chSub2, willOpen);
+});
+document.querySelectorAll(".ch-song-item[data-song]").forEach(function(btn){
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    jumpToSong(btn.getAttribute("data-song"));
+  });
 });
 document.getElementById("ch-menu-ch1").addEventListener("click", function(e){
   e.stopPropagation();
