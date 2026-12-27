@@ -1096,11 +1096,19 @@ function twClear(){
    No tap, no button — a tap on a summary only completes the
    typing, and the advance fires exactly once, for the summary
    that scheduled it. */
+function returnToCh3Timer(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+  singleSongMode = false;
+  countdownCh3Shown = false;
+  showChapter3Countdown();
+}
 function twScheduleAutoTurn(){
   if (twPage >= twPages.length - 1) {
     var pages = twPages;
     var advance = null;
-    if (pages === SUMMARY_PAGES) { advance = startBulletproof; }
+    if (singleSongMode) { advance = returnToCh3Timer; }
+    else if (pages === SUMMARY_PAGES) { advance = startBulletproof; }
     else if (pages === BP_SUMMARY_PAGES) { advance = startTripod; }
     else if (pages === TRIPOD_SUMMARY_PAGES) { advance = startZerof; }
     else if (pages === ZEROF_SUMMARY_PAGES) { advance = showCountdown; }
@@ -1257,7 +1265,7 @@ summaryBpScreen.addEventListener("click", function(){
     carriageSound();
   } else if (twDone && twPages === BP_SUMMARY_PAGES) {
     if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
-    startTripod();
+    if (singleSongMode) { returnToCh3Timer(); } else { startTripod(); }
   }
 });
 
@@ -1302,7 +1310,7 @@ summaryTripodScreen.addEventListener("click", function(){
       twStart(twPage + 1);
     } else {
       if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
-      startZerof();
+      if (singleSongMode) { returnToCh3Timer(); } else { startZerof(); }
     }
   }
 });
@@ -1337,7 +1345,7 @@ summaryZerofScreen.addEventListener("click", function(){
     carriageSound();
   } else if (twDone && twPages === ZEROF_SUMMARY_PAGES) {
     if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
-    showCountdown();
+    if (singleSongMode) { returnToCh3Timer(); } else { showCountdown(); }
   }
 });
 
@@ -1390,8 +1398,10 @@ function closeChMenu(){
   setSubmenu(chArrow1, chSub1, false);
   setSubmenu(chArrow2, chSub2, false);
 }
+var singleSongMode = false;
 function jumpToSong(stage){
   ensureAudio();
+  singleSongMode = true;
   if (twTimer !== null) { clearTimeout(twTimer); twTimer = null; }
   if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
   if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
@@ -1454,12 +1464,14 @@ document.querySelectorAll(".ch-song-item[data-song]").forEach(function(btn){
 });
 document.getElementById("ch-menu-ch1").addEventListener("click", function(e){
   e.stopPropagation();
+  singleSongMode = false;
   closeChMenu();
   clearProgress();
   window.location.reload();
 });
 document.getElementById("ch-menu-ch2").addEventListener("click", function(e){
   e.stopPropagation();
+  singleSongMode = false;
   closeChMenu();
   saveProgress("countdown");
   window.location.reload();
@@ -1668,7 +1680,7 @@ summaryCopycatsScreen.addEventListener("click", function(){
       carriageSound();
       twStart(twPage + 1);
     } else {
-      startBreakdance();
+      if (singleSongMode) { returnToCh3Timer(); } else { startBreakdance(); }
     }
   }
 });
@@ -1713,7 +1725,7 @@ summaryBreakdanceScreen.addEventListener("click", function(){
     twFinishAll();
     carriageSound();
   } else if (twDone && twPages === BREAKDANCE_SUMMARY_PAGES) {
-    startCh2Song3();
+    if (singleSongMode) { returnToCh3Timer(); } else { startCh2Song3(); }
   }
 });
 
@@ -1778,7 +1790,7 @@ summaryCh2s3Screen.addEventListener("click", function(){
       carriageSound();
       twStart(twPage + 1);
     } else {
-      startCh2Song4();
+      if (singleSongMode) { returnToCh3Timer(); } else { startCh2Song4(); }
     }
   }
 });
@@ -1820,7 +1832,7 @@ summaryScreen.addEventListener("click", function(){
       twStart(twPage + 1);
     } else {
       if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
-      startBulletproof();
+      if (singleSongMode) { returnToCh3Timer(); } else { startBulletproof(); }
     }
   }
 });
@@ -1866,6 +1878,11 @@ function resumeFilm(stage, t){
   watchFilm();
 }
 (function resumeProgress(){
+  if (window.location.search.indexOf("ch3") >= 0) {
+    countdownCh3Shown = false;
+    showChapter3Countdown();
+    return;
+  }
   var saved = loadProgress();
   if (!saved) return;
   var order = ["chapter1", "bkam", "summary", "bulletproof", "summary-bp",
