@@ -158,8 +158,8 @@
      letterspaced Marcellus as the Chapter 1 card, and the time
      left until it opens. A small quiet pill at the top lets her
      replay Chapter 1 from the homepage. */
-  #screen-countdown{position:relative;overflow:hidden;background:#000}
-  #screen-countdown.active{animation:fadeIn 1.2s ease both}
+  #screen-countdown,#screen-countdown-ch3{position:relative;overflow:hidden;background:#000}
+  #screen-countdown.active,#screen-countdown-ch3.active{animation:fadeIn 1.2s ease both}
   .cd-glow{position:absolute;inset:0;background:
     radial-gradient(90% 70% at 0% 50%,rgba(38,110,255,.14),rgba(38,110,255,0) 60%),
     radial-gradient(90% 70% at 100% 50%,rgba(255,40,75,.12),rgba(255,40,75,0) 60%)}
@@ -208,6 +208,105 @@
   .replay-btn svg{width:15px;height:15px;flex:none}
   .replay-btn:hover{border-color:rgba(159,212,255,.65);color:#fff;background:rgba(16,24,52,.6)}
   .replay-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+  /* ---------- Chapter 3 hamburger replay menu ---------- */
+  .ch-menu-wrap{
+    position:absolute;z-index:10;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px;
+    direction:ltr;
+  }
+  .ch-menu-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;min-height:42px;padding:0;border-radius:99px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.22);
+    background:rgba(10,14,30,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:rgba(238,242,255,.9);
+    transition:border-color .3s ease,color .3s ease,background .3s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ch-menu-btn svg{width:20px;height:20px}
+  .ch-menu-btn:hover,.ch-menu-btn[aria-expanded="true"]{
+    border-color:rgba(159,212,255,.65);color:#fff;background:rgba(16,24,52,.72);
+  }
+  .ch-menu-btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+  .ch-menu-dropdown{
+    display:none;flex-direction:column;gap:4px;min-width:152px;margin-top:8px;padding:6px;
+    border-radius:14px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(10,14,30,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 32px rgba(0,0,0,.6);
+  }
+  .ch-menu-dropdown.open{display:flex;animation:fadeIn .2s ease both}
+  .ch-menu-item{
+    width:100%;min-height:38px;padding:8px 14px;border:none;border-radius:10px;
+    background:transparent;color:rgba(238,242,255,.9);text-align:left;cursor:pointer;
+    font-family:"Marcellus",serif;font-size:.9rem;letter-spacing:.06em;
+    transition:background .2s ease,color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ch-menu-item:hover{background:rgba(255,255,255,.1);color:#fff}
+  .ch-menu-item.ch-item-1:hover{background:rgba(87,215,255,.16);color:#8fe4ff}
+  .ch-menu-item.ch-item-2:hover{background:rgba(255,46,77,.18);color:#ff8fa5}
+  .ch-menu-item:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+  @media (max-width:420px){
+    .ch-menu-wrap{top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:12px}
+    .ch-menu-btn{width:38px;height:38px;min-height:38px}
+  }
+  /* ---------- Chapter 2 homepage (after countdown ends) ---------- */
+  #screen-chapter2-entry{position:relative;overflow:hidden;background:#01030b}
+  #screen-chapter2-entry.active{animation:fadeIn 1s ease both}
+  .ch2-bg{
+    position:absolute;inset:0;
+    background:url(chapter2-hero.webp) center 56%/cover no-repeat;
+    animation:heroZoom 24s ease-in-out infinite alternate;
+  }
+  .ch2-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(60% 70% at 15% 50%,rgba(26,95,220,.18),rgba(26,95,220,0) 65%),
+      radial-gradient(55% 70% at 88% 50%,rgba(215,32,48,.16),rgba(215,32,48,0) 65%);
+  }
+  .ch2-shade{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(1,3,11,.35) 0%,rgba(1,3,11,0) 24%,rgba(1,3,11,0) 56%,rgba(1,3,11,.78) 100%);
+  }
+  .ch2-inner{
+    position:relative;z-index:2;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;
+    padding:28px 20px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (max-aspect-ratio:1/1){
+    .ch2-bg{background-size:cover;background-position:62% 45%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ch2-bg{animation:none}
+  }
+  /* ---------- Chapter 2 red title card ---------- */
+  #screen-chapter2-card{position:relative;overflow:hidden;background:#000;cursor:pointer}
+  #screen-chapter2-card.active{animation:fadeIn .9s ease both}
+  .ch2-card-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(65% 55% at 50% 50%,rgba(255,46,77,.16),rgba(255,46,77,0) 70%);
+  }
+  .ch2-card-inner{
+    position:relative;z-index:2;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:28px 20px;
+  }
+  .ch2-card-title{
+    margin:0;direction:ltr;font-family:"Marcellus",serif;font-weight:400;
+    font-size:clamp(2.5rem,9.5vw,4.8rem);line-height:1.15;white-space:nowrap;
+    background:linear-gradient(90deg,#57d7ff 0%,#57d7ff 16%,#ff2e4d 28%,#ff2e4d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 28px rgba(0,0,0,.9)) drop-shadow(0 0 26px rgba(255,46,77,.42));
+    animation:ch1Title 1.8s cubic-bezier(.22,.61,.21,1) .25s both;
+  }
+  .ch2-card-rule{
+    width:min(240px,56vw);height:1px;margin:22px 0 0;
+    background:linear-gradient(90deg,transparent,rgba(87,215,255,.75) 18%,rgba(255,46,77,.92) 34%,rgba(255,46,77,.92) 72%,transparent);
+    animation:ch1Fade 1.4s ease 1.05s both;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ch2-card-title,.ch2-card-rule{animation:none}
+    .ch2-card-title{letter-spacing:.32em}
+  }
   /* ---------- Fullscreen toggle ---------- */
   .fs-btn{
     position:fixed;z-index:20;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-end:16px;
@@ -237,8 +336,10 @@
      letter by letter, like an old typewriter. Amiri gives the
      old-print feel; a hidden ghost of each line reserves its exact
      wrapped height so the block never jumps while typing. */
-  #screen-summary,#screen-summary-bp,#screen-summary-tripod,#screen-summary-zerof{background:#000;cursor:pointer}
-  #screen-summary.active,#screen-summary-bp.active,#screen-summary-tripod.active,#screen-summary-zerof.active{animation:fadeIn 1.2s ease both}
+  #screen-summary,#screen-summary-bp,#screen-summary-tripod,#screen-summary-zerof,#screen-ch2-intro,#screen-summary-copycats,#screen-summary-breakdance,#screen-summary-ch2s3{background:#000;cursor:pointer}
+  #screen-summary.active,#screen-summary-bp.active,#screen-summary-tripod.active,#screen-summary-zerof.active,#screen-ch2-intro.active,#screen-summary-copycats.active,#screen-summary-breakdance.active,#screen-summary-ch2s3.active{animation:fadeIn 1.2s ease both}
+  .tw-blue{color:#5ec8ff;text-shadow:0 0 14px rgba(62,160,255,.35),0 0 2px rgba(120,205,255,.5)}
+  .tw-red{color:#ff4d6a;text-shadow:0 0 14px rgba(255,46,77,.42),0 0 2px rgba(255,143,165,.55)}
   .summary-inner{
     min-height:100svh;display:flex;align-items:center;justify-content:center;
     padding:calc(68px + env(safe-area-inset-top,0px)) 24px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -261,6 +362,14 @@
      further without changing the blue. */
   .typewriter.bold-page{
     font-size:clamp(1.95rem,7.6vw,2.9rem);line-height:1.65;text-align:center;
+    -webkit-text-stroke:.7px #5ec8ff;
+    text-shadow:0 0 18px rgba(62,160,255,.45),0 0 3px rgba(120,205,255,.6);
+  }
+  .typewriter.bold-page .tw-red{
+    -webkit-text-stroke:.7px #ff4d6a;
+    text-shadow:0 0 18px rgba(255,46,77,.5),0 0 3px rgba(255,143,165,.6);
+  }
+  .typewriter.bold-page .tw-blue{
     -webkit-text-stroke:.7px #5ec8ff;
     text-shadow:0 0 18px rgba(62,160,255,.45),0 0 3px rgba(120,205,255,.6);
   }
@@ -401,6 +510,95 @@
   </div>
 </section>
 
+<!-- ============ CHAPTER 2 HOMEPAGE (AFTER COUNTDOWN) ============ -->
+<section id="screen-chapter2-entry" class="screen" aria-label="Chapter 2">
+  <div class="ch2-bg" role="img" aria-label="ويندي واقفة في الناحية الحمرا من مكعب بلاسيبو"></div>
+  <div class="ch2-glow" aria-hidden="true"></div>
+  <div class="ch2-shade" aria-hidden="true"></div>
+  <div class="ch2-inner wrap">
+    <div class="cta-row">
+      <div class="cta-wrap">
+        <button class="btn-neon" id="ch2-enter-btn" type="button" aria-label="ابدأي شابتر 2"><span class="neon-word">بلاسيبو</span></button>
+        <div class="tap-hint-entry" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+          <span>دوسي هنا</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 INTRO (TYPEWRITER) ============ -->
+<section id="screen-ch2-intro" class="screen" aria-label="مقدمة شابتر 2">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-ch2-intro" aria-hidden="true"></div>
+    <p class="sr-only">ويندي بدأت وهي زعلانة، فخدت حباية البلاسيبو، ادركت ان الناس بيقدرو بعض بتمن رخيص. لبست بولت بروف (البرود التام)، والولد فضل يحاول يبهرها ويثبتلها إنه بيحبها، بس هي شافت اللي هو مش شايفه: لو قربت منه ممكن يسيبها. فاختارت تحمي نفسها بدل ما تغرق في حاجه هيه بنسبالها مش معروفه، والناس اللي كانوا بيتريقوا عليها بقوا خايفين منها وبيسموها توكسيك، بحكم الي سمعوه من الولد وهي كل اللي عملته إنها حمت نفسها. وقفت ثابتة زي الترايبود، تراقب من بعيد نظرتها مش كاملة بس حاولت تقرر على مهلها، وفكرت تدي فرصة بس من غير ما تغرق، وهو لسه بيحاول ومفقدش الأمل. وفي الآخر وصلت لزيرو إف منظمة، مش فاضية لحد، بعيدة عن المزيفين، وصفر اهتمام. بس السؤال الأهم هيه ويندي طلبت إيه؟</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 RED TITLE CARD ============ -->
+<section id="screen-chapter2-card" class="screen" aria-label="Chapter 2">
+  <div class="ch2-card-glow" aria-hidden="true"></div>
+  <div class="ch2-card-inner">
+    <h2 class="ch2-card-title" dir="ltr" lang="en">Chapter 2</h2>
+    <div class="ch2-card-rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ COPYCATS STORY SUMMARY (BLUE/RED TYPEWRITER) ============ -->
+<section id="screen-summary-copycats" class="screen" aria-label="ملخص القصة بعد كوبي كاتس">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-copycats" aria-hidden="true"></div>
+    <p class="sr-only">ويندي بقت فاهمة دماغها وواعية للوب اللي بيحاول يدخلها فيه، عشان تحب الولد أو يصعب عليها، بس هي واقفة له وعارفة ألاعيب الدايرة كلها. هي لسه بتدور على نفسها وتايهة ومش عارفه هي ظلماه ولا هو بيوهمها فعلا، ورغم إنها حاولت تفادي تحبه، إصراره ومعاملته الحلوة خلّوها تبدأ تحبه ولو بنسبة صغيرة، ولو اختلفت معاه بتزعله ضعف اللي زعلها فيه. صحابها بقوا بيتكلموا عليها من ضهرها وفاكرين الموضوع موضة لانه اتكرر كذا مرة، وهي عرفتهم على حقيقتهم ومش هترجع تصلح العلاقة، بقت بتنضف وبتميز وبتفرز الناس، والولد لسه في النص بين النضيف والسام لانها مش عارفه تقرر. هي بتكتب اللي عاشته بجد، وهو بيكتب اللي سمعه، وصحابها اللي غلطوا فيها زمان بقوا في فاترينة سعرهم صفر ومحدش كان بيشتريهم غيرها......</p>
+  </div>
+</section>
+
+<!-- ============ BREAKDANCE STORY SUMMARY (RED-DOMINANT TYPEWRITER) ============ -->
+<section id="screen-summary-breakdance" class="screen" aria-label="ملخص القصة بعد بريك دانس">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-breakdance" aria-hidden="true"></div>
+    <p class="sr-only">ويندي ادركت انها لوحدها فعلا والدنيا ضلمت فجأة وبقت تسأل نفسها مين دول الي كانو حوليها. صحابها متلونين بمية لون، ومحدش له فضل عليها، ومش محتاجة حد يفكر لها او يساعدها في انها تاخد قرار لان كل كلامهم بيضرها. لبست ماسك عشان متحسسش اهلها بالي هيه حاسه بيه وخبت وشها الحقيقي، وكانت هتتخانق مع الولد بس ويندي منعت نفسها من ده. الولد فضل يبرر ليه ما جاش في موضوع التسعين كيلو، وهي باصة له وبتسمع. دماغها بدات تلف على النقطة دي، ولو حاجة في دماغها هيه مش فهمها مش هتقدر تتخطاها.</p>
+  </div>
+</section>
+
+<!-- ============ CH2 SONG 3 STORY SUMMARY (OVERWHELMING RED TYPEWRITER) ============ -->
+<section id="screen-summary-ch2s3" class="screen" aria-label="ملخص القصة بعد الفيلم الثالث">
+  <div class="summary-inner">
+    <div class="typewriter" id="typewriter-ch2s3" aria-hidden="true"></div>
+    <p class="sr-only">ويندي بتفهم الولد انها مبتقولش غير الحقيقي، ومش محتاجة تثبت لحد إنها مش كدابة. الولد ما صدقهاش فهي حاولت تبرر ده. بتتصرف تصرفات تلقائية زي المجنونة، ممكن تقول كلام ب تلقائية وهيه مش قاصدة انها تجرح الي قدامها بيه. الولد بيحاول يبهرها بفلوسه والهدايه الي هو بيجبها بس هيه وصلتله إنها كمان معاها فلوس ومش محتاجة فلوسه. دوايرها بقت قليلة ومقفولة بعد ما نضفتها. والولد بيكلمها لما بيفوق من اللي عمله فهمته انها مش قادرة تدي مشاعر ولا تطبطب ولا تحب. بس بالرغم من ده الولد فضل يحاول معاها وهيه بدات فعلا انها تحبه. وفي الاخر ويندي مبتقولهاش لو مش ترو.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3 COUNTDOWN ============ -->
+<section id="screen-countdown-ch3" class="screen" aria-label="Chapter 3 Countdown">
+  <div class="cd-glow" aria-hidden="true"></div>
+  <div class="ch-menu-wrap" id="ch-menu-wrap">
+    <button class="ch-menu-btn" id="ch-menu-btn" type="button" aria-label="Chapters menu" aria-expanded="false" aria-controls="ch-menu-dropdown">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+      </svg>
+    </button>
+    <div class="ch-menu-dropdown" id="ch-menu-dropdown" role="menu">
+      <button class="ch-menu-item ch-item-1" id="ch-menu-ch1" type="button" role="menuitem">Chapter 1</button>
+      <button class="ch-menu-item ch-item-2" id="ch-menu-ch2" type="button" role="menuitem">Chapter 2</button>
+    </div>
+  </div>
+  <div class="cd-inner">
+    <h2 class="cd-title" dir="ltr" lang="en">Chapter 3</h2>
+    <div class="cd-rule" aria-hidden="true"></div>
+    <p class="cd-note" id="cd3-note" dir="ltr" lang="en">Opens December 31, 2026 at 11:00 PM Cairo time</p>
+    <div class="cd-grid" dir="ltr" role="timer" aria-label="Time remaining until Chapter 3">
+      <div class="cd-cell cd-blue"><span class="cd-num" id="cd3-days">00</span><span class="cd-label" lang="en">Days</span></div>
+      <span class="cd-sep cd-blue" aria-hidden="true">:</span>
+      <div class="cd-cell cd-blue"><span class="cd-num" id="cd3-hours">00</span><span class="cd-label" lang="en">Hours</span></div>
+      <span class="cd-sep cd-red" aria-hidden="true">:</span>
+      <div class="cd-cell cd-red"><span class="cd-num" id="cd3-mins">00</span><span class="cd-label" lang="en">Minutes</span></div>
+      <span class="cd-sep cd-red" aria-hidden="true">:</span>
+      <div class="cd-cell cd-red"><span class="cd-num" id="cd3-secs">00</span><span class="cd-label" lang="en">Seconds</span></div>
+    </div>
+  </div>
+</section>
+
 <script>
 "use strict";
 var filmVideo = document.getElementById("film-video");
@@ -418,7 +616,11 @@ var FILMS = {
   "bkam":        {src: "bkam.mp4",        label: "فيلم بكام"},
   "bulletproof": {src: "bulletproof.mp4", label: "فيلم Bulletproof"},
   "tripod":      {src: "tripod.mp4",      label: "فيلم Tripod"},
-  "zerof":       {src: "zerof.mp4",       label: "فيلم Zero F"}
+  "zerof":       {src: "zerof.mp4",       label: "فيلم Zero F"},
+  "copycats":    {src: "copycats.mp4",    label: "فيلم Copycats"},
+  "breakdance":  {src: "breakdance.mp4",  label: "فيلم Breakdance"},
+  "ch2song3":    {src: "ch2-song3.mp4",   label: "الفيلم الثالث"},
+  "ch2song4":    {src: "placebo.mp4",     label: "فيلم Placebo"}
 };
 
 /* ---------- Remember where this browser stopped ---------- */
@@ -665,6 +867,24 @@ twCursor.className = "tw-cursor";
 var twPage = 0;
 var twPages = SUMMARY_PAGES;
 var twLines = SUMMARY_PAGES[0];
+function twLineText(line){
+  if (typeof line === "string") return line;
+  var out = "";
+  for (var i = 0; i < line.length; i++) { out += line[i].t; }
+  return out;
+}
+function twCharInfo(line, index){
+  if (typeof line === "string") return {ch: line.charAt(index), c: ""};
+  var pos = 0;
+  for (var i = 0; i < line.length; i++) {
+    var seg = line[i];
+    if (index < pos + seg.t.length) {
+      return {ch: seg.t.charAt(index - pos), c: seg.c || ""};
+    }
+    pos += seg.t.length;
+  }
+  return {ch: "", c: ""};
+}
 function twBuildPage(){
   typewriterEl.textContent = "";
   twLiveEls = [];
@@ -673,7 +893,7 @@ function twBuildPage(){
     p.className = "tw-line";
     var ghost = document.createElement("span");
     ghost.className = "tw-ghost";
-    ghost.textContent = line;
+    ghost.textContent = twLineText(line);
     var live = document.createElement("span");
     live.className = "tw-live";
     p.appendChild(ghost);
@@ -687,90 +907,105 @@ var audioCtx = null;
 var audioMaster = null;
 var noiseBuffer = null;
 function ensureAudio(){
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  if (!audioCtx) {
-    audioCtx = new AC();
-    audioMaster = audioCtx.createGain();
-    audioMaster.gain.value = 0.9;
-    audioMaster.connect(audioCtx.destination);
-    var len = Math.floor(audioCtx.sampleRate * 0.5);
-    noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-    var data = noiseBuffer.getChannelData(0);
-    for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
-  }
-  if (audioCtx.state === "suspended") { audioCtx.resume(); }
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) {
+      audioCtx = new AC();
+      audioMaster = audioCtx.createGain();
+      audioMaster.gain.value = 0.9;
+      audioMaster.connect(audioCtx.destination);
+      var len = Math.floor(audioCtx.sampleRate * 0.5);
+      noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = noiseBuffer.getChannelData(0);
+      for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
+    }
+    if (audioCtx.state === "suspended") {
+      var rp = audioCtx.resume();
+      if (rp && rp.catch) { rp.catch(function(){}); }
+    }
+  } catch (e) {}
 }
 function noiseBurst(duration, filterType, freqFrom, freqTo, peak, q){
-  if (!audioCtx || audioCtx.state !== "running") return;
-  var t = audioCtx.currentTime;
-  var src = audioCtx.createBufferSource();
-  src.buffer = noiseBuffer;
-  src.loop = true;
-  var filter = audioCtx.createBiquadFilter();
-  filter.type = filterType;
-  filter.Q.value = q;
-  filter.frequency.setValueAtTime(freqFrom, t);
-  filter.frequency.exponentialRampToValueAtTime(Math.max(freqTo, 40), t + duration);
-  var gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(peak, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-  src.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioMaster);
-  src.start(t, Math.random() * 0.3);
-  src.stop(t + duration + 0.02);
+  try {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    var t = audioCtx.currentTime;
+    var src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+    src.loop = true;
+    var filter = audioCtx.createBiquadFilter();
+    filter.type = filterType;
+    filter.Q.value = q;
+    filter.frequency.setValueAtTime(freqFrom, t);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(freqTo, 40), t + duration);
+    var gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(peak, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioMaster);
+    src.start(t, Math.random() * 0.3);
+    src.stop(t + duration + 0.02);
+  } catch (e) {}
 }
 function thump(freqFrom, freqTo, duration, peak){
-  if (!audioCtx || audioCtx.state !== "running") return;
-  var t = audioCtx.currentTime;
-  var osc = audioCtx.createOscillator();
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(freqFrom, t);
-  osc.frequency.exponentialRampToValueAtTime(freqTo, t + duration);
-  var gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(peak, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-  osc.connect(gain);
-  gain.connect(audioMaster);
-  osc.start(t);
-  osc.stop(t + duration + 0.02);
-}
-function keySound(isSpace){
-  if (isSpace) {
-    noiseBurst(0.07, "lowpass", 650, 320, 0.16, 0.7);
-    thump(105, 62, 0.07, 0.1);
-  } else {
-    var f = 1650 + Math.random() * 950;
-    noiseBurst(0.045, "bandpass", f, f * 0.72, 0.2 + Math.random() * 0.07, 1.1);
-    thump(150 + Math.random() * 40, 78, 0.045, 0.09);
-  }
-}
-function bellSound(){
-  if (!audioCtx || audioCtx.state !== "running") return;
-  var t = audioCtx.currentTime;
-  [[1975, 0.055], [2960, 0.02]].forEach(function(part){
+  try {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    var t = audioCtx.currentTime;
     var osc = audioCtx.createOscillator();
-    osc.type = "sine";
-    osc.frequency.value = part[0];
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freqFrom, t);
+    osc.frequency.exponentialRampToValueAtTime(freqTo, t + duration);
     var gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(part[1], t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+    gain.gain.setValueAtTime(peak, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
     osc.connect(gain);
     gain.connect(audioMaster);
     osc.start(t);
-    osc.stop(t + 0.85);
-  });
+    osc.stop(t + duration + 0.02);
+  } catch (e) {}
+}
+function keySound(isSpace){
+  try {
+    if (isSpace) {
+      noiseBurst(0.07, "lowpass", 650, 320, 0.16, 0.7);
+      thump(105, 62, 0.07, 0.1);
+    } else {
+      var f = 1650 + Math.random() * 950;
+      noiseBurst(0.045, "bandpass", f, f * 0.72, 0.2 + Math.random() * 0.07, 1.1);
+      thump(150 + Math.random() * 40, 78, 0.045, 0.09);
+    }
+  } catch (e) {}
+}
+function bellSound(){
+  try {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    var t = audioCtx.currentTime;
+    [[1975, 0.055], [2960, 0.02]].forEach(function(part){
+      var osc = audioCtx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = part[0];
+      var gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(part[1], t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+      osc.connect(gain);
+      gain.connect(audioMaster);
+      osc.start(t);
+      osc.stop(t + 0.85);
+    });
+  } catch (e) {}
 }
 function carriageSound(){
-  bellSound();
-  setTimeout(function(){
-    noiseBurst(0.3, "bandpass", 850, 2350, 0.045, 2.2);
-  }, 90);
-  setTimeout(function(){
-    noiseBurst(0.06, "lowpass", 700, 300, 0.13, 0.7);
-    thump(120, 66, 0.07, 0.09);
-  }, 400);
+  try {
+    bellSound();
+    setTimeout(function(){
+      noiseBurst(0.3, "bandpass", 850, 2350, 0.045, 2.2);
+    }, 90);
+    setTimeout(function(){
+      noiseBurst(0.06, "lowpass", 700, 300, 0.13, 0.7);
+      thump(120, 66, 0.07, 0.09);
+    }, 400);
+  } catch (e) {}
 }
 
 var twTimer = null;
@@ -814,6 +1049,10 @@ function twScheduleAutoTurn(){
     else if (pages === BP_SUMMARY_PAGES) { advance = startTripod; }
     else if (pages === TRIPOD_SUMMARY_PAGES) { advance = startZerof; }
     else if (pages === ZEROF_SUMMARY_PAGES) { advance = showCountdown; }
+    else if (pages === CH2_INTRO_PAGES) { advance = showChapter2Card; }
+    else if (pages === COPYCATS_SUMMARY_PAGES) { advance = startBreakdance; }
+    else if (pages === BREAKDANCE_SUMMARY_PAGES) { advance = startCh2Song3; }
+    else if (pages === CH2S3_SUMMARY_PAGES) { advance = startCh2Song4; }
     if (advance) {
       if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); }
       twAdvanceTimer = setTimeout(function(){
@@ -837,9 +1076,22 @@ function twScheduleAutoTurn(){
 }
 function twFinishAll(){
   if (twTimer !== null) { clearTimeout(twTimer); twTimer = null; }
-  twLines.forEach(function(line, i){ twLiveEls[i].textContent = line; });
+  twLines.forEach(function(line, i){
+    var live = twLiveEls[i];
+    live.textContent = "";
+    if (typeof line === "string") {
+      live.textContent = line;
+    } else {
+      line.forEach(function(seg){
+        var span = document.createElement("span");
+        span.className = seg.c === "red" ? "tw-red" : "tw-blue";
+        span.textContent = seg.t;
+        live.appendChild(span);
+      });
+    }
+  });
   twLine = twLines.length - 1;
-  twChar = twLines[twLine].length;
+  twChar = twLineText(twLines[twLine]).length;
   twTyping = false;
   twDone = true;
   twPlaceCursor();
@@ -847,22 +1099,37 @@ function twFinishAll(){
 }
 function twStep(){
   var line = twLines[twLine];
-  var ch = line.charAt(twChar);
+  var fullText = twLineText(line);
+  var info = twCharInfo(line, twChar);
+  var ch = info.ch;
   twChar++;
-  /* Append to the line's single text node so Arabic letters keep
-     joining and shaping correctly as they appear. */
   var live = twLiveEls[twLine];
-  if (live.firstChild && live.firstChild.nodeType === 3) {
-    live.firstChild.nodeValue += ch;
+  if (typeof line === "string") {
+    /* Append to the line's single text node so Arabic letters keep
+       joining and shaping correctly as they appear. */
+    if (live.firstChild && live.firstChild.nodeType === 3) {
+      live.firstChild.nodeValue += ch;
+    } else {
+      live.insertBefore(document.createTextNode(ch), twCursor);
+    }
   } else {
-    live.insertBefore(document.createTextNode(ch), twCursor);
+    var segClass = info.c === "red" ? "tw-red" : "tw-blue";
+    var prev = twCursor.previousSibling;
+    if (prev && prev.nodeType === 1 && prev.className === segClass) {
+      prev.firstChild.nodeValue += ch;
+    } else {
+      var span = document.createElement("span");
+      span.className = segClass;
+      span.appendChild(document.createTextNode(ch));
+      live.insertBefore(span, twCursor);
+    }
   }
   keySound(ch === " ");
   var delay = 52 + Math.random() * 46;
   if (ch === " ") { delay = 38 + Math.random() * 26; }
   if (ch === "،" || ch === ":") { delay = 330; }
-  if (ch === "." && line.charAt(twChar) !== ".") { delay = 430; }
-  if (twChar >= line.length) {
+  if (ch === "." && fullText.charAt(twChar) !== ".") { delay = 430; }
+  if (twChar >= fullText.length) {
     if (twLine >= twLines.length - 1) {
       twTyping = false;
       twDone = true;
@@ -870,10 +1137,10 @@ function twStep(){
       twScheduleAutoTurn();
       return;
     }
-    carriageSound();
     twLine++;
     twChar = 0;
     twPlaceCursor();
+    carriageSound();
     delay = 780;
   }
   twTimer = setTimeout(twStep, delay);
@@ -884,7 +1151,11 @@ function twStart(page, pages, el){
   if (el) { typewriterEl = el; }
   twPage = Math.min(page || 0, twPages.length - 1);
   twLines = twPages[twPage];
-  typewriterEl.classList.toggle("bold-page", twPages === SUMMARY_PAGES && twPage > 0);
+  var isBoldPage = (
+    ((twPages === SUMMARY_PAGES || twPages === CH2_INTRO_PAGES) && twPage > 0) ||
+    (twPages === CH2S3_SUMMARY_PAGES && twPage === CH2S3_SUMMARY_PAGES.length - 1)
+  );
+  typewriterEl.classList.toggle("bold-page", isBoldPage);
   twBuildPage();
   if (twPage > 0) {
     typewriterEl.classList.remove("page-turn");
@@ -1015,24 +1286,92 @@ summaryZerofScreen.addEventListener("click", function(){
   }
 });
 
+/* ---------- Chapter 3 countdown ---------- */
+/* Chapter 3 opens 31 December 2026 at 11:00 PM Cairo time (UTC+2). */
+var countdownCh3Screen = document.getElementById("screen-countdown-ch3");
+var countdownCh3Shown = false;
+var countdownCh3Timer = null;
+var CHAPTER3_AT = Date.parse("2026-12-31T23:00:00+02:00");
+function updateChapter3Countdown(){
+  var left = CHAPTER3_AT - Date.now();
+  if (left <= 0) {
+    document.getElementById("cd3-days").textContent = "00";
+    document.getElementById("cd3-hours").textContent = "00";
+    document.getElementById("cd3-mins").textContent = "00";
+    document.getElementById("cd3-secs").textContent = "00";
+    document.getElementById("cd3-note").textContent = "Chapter 3 is almost here… stay close";
+    return;
+  }
+  var secs = Math.floor(left / 1000);
+  document.getElementById("cd3-days").textContent = pad2(Math.floor(secs / 86400));
+  document.getElementById("cd3-hours").textContent = pad2(Math.floor(secs % 86400 / 3600));
+  document.getElementById("cd3-mins").textContent = pad2(Math.floor(secs % 3600 / 60));
+  document.getElementById("cd3-secs").textContent = pad2(secs % 60);
+}
+function showChapter3Countdown(){
+  if (countdownCh3Shown) return;
+  countdownCh3Shown = true;
+  saveProgress("countdown-ch3");
+  showOnly(countdownCh3Screen);
+  updateChapter3Countdown();
+  if (countdownCh3Timer === null) {
+    countdownCh3Timer = setInterval(updateChapter3Countdown, 1000);
+  }
+}
+var chMenuWrap = document.getElementById("ch-menu-wrap");
+var chMenuBtn = document.getElementById("ch-menu-btn");
+var chMenuDropdown = document.getElementById("ch-menu-dropdown");
+function closeChMenu(){
+  chMenuDropdown.classList.remove("open");
+  chMenuBtn.setAttribute("aria-expanded", "false");
+}
+chMenuBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  var open = chMenuDropdown.classList.toggle("open");
+  chMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.getElementById("ch-menu-ch1").addEventListener("click", function(e){
+  e.stopPropagation();
+  closeChMenu();
+  clearProgress();
+  window.location.reload();
+});
+document.getElementById("ch-menu-ch2").addEventListener("click", function(e){
+  e.stopPropagation();
+  closeChMenu();
+  saveProgress("countdown");
+  window.location.reload();
+});
+document.addEventListener("click", function(e){
+  if (chMenuDropdown.classList.contains("open") && !chMenuWrap.contains(e.target)) {
+    closeChMenu();
+  }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && chMenuDropdown.classList.contains("open")) {
+    closeChMenu();
+  }
+});
+
 /* ---------- Chapter 2 countdown ---------- */
 /* Chapter 2 opens 28 December 2026 at midnight Cairo time
    (UTC+2 in December). The count clamps at zero; once the
    moment has passed it stays at zero with a note that the
    chapter is near — no Chapter 2 content lives here yet. */
 var countdownScreen = document.getElementById("screen-countdown");
+var chapter2EntryScreen = document.getElementById("screen-chapter2-entry");
 var countdownShown = false;
 var countdownTimer = null;
 var CHAPTER2_AT = Date.parse("2026-12-28T00:00:00+02:00");
+function showChapter2Entry(){
+  if (countdownTimer !== null) { clearInterval(countdownTimer); countdownTimer = null; }
+  showOnly(chapter2EntryScreen);
+}
 function pad2(n){ return (n < 10 ? "0" : "") + n; }
 function updateCountdown(){
   var left = CHAPTER2_AT - Date.now();
   if (left <= 0) {
-    document.getElementById("cd-days").textContent = "00";
-    document.getElementById("cd-hours").textContent = "00";
-    document.getElementById("cd-mins").textContent = "00";
-    document.getElementById("cd-secs").textContent = "00";
-    document.getElementById("cd-note").textContent = "Chapter 2 is almost here… stay close";
+    showChapter2Entry();
     return;
   }
   var secs = Math.floor(left / 1000);
@@ -1046,6 +1385,10 @@ function showCountdown(){
   countdownShown = true;
   saveProgress("countdown");
   summaryZerofScreen.classList.remove("active");
+  if (CHAPTER2_AT - Date.now() <= 0) {
+    showChapter2Entry();
+    return;
+  }
   countdownScreen.classList.add("active");
   window.scrollTo(0, 0);
   updateCountdown();
@@ -1058,6 +1401,61 @@ function showCountdown(){
 document.getElementById("replay-btn").addEventListener("click", function(){
   clearProgress();
   window.location.reload();
+});
+var CH2_INTRO_PAGES = [
+  [
+    "ويندي بدأت وهي زعلانة، فخدت حباية البلاسيبو، ادركت ان الناس بيقدرو بعض بتمن رخيص",
+    "لبست بولت بروف (البرود التام)، والولد فضل يحاول يبهرها ويثبتلها إنه بيحبها، بس هي شافت اللي هو مش شايفه: لو قربت منه ممكن يسيبها. فاختارت تحمي نفسها بدل ما تغرق في حاجه هيه بنسبالها مش معروفه، والناس اللي كانوا بيتريقوا عليها بقوا خايفين منها وبيسموها توكسيك، بحكم الي سمعوه من الولد وهي كل اللي عملته إنها حمت نفسها.",
+    "وقفت ثابتة زي الترايبود، تراقب من بعيد نظرتها مش كاملة بس حاولت تقرر على مهلها، وفكرت تدي فرصة بس من غير ما تغرق، وهو لسه بيحاول ومفقدش الأمل.",
+    "وفي الآخر وصلت لزيرو إف منظمة، مش فاضية لحد، بعيدة عن المزيفين، وصفر اهتمام."
+  ],
+  [
+    "بس السؤال الأهم هيه ويندي طلبت إيه؟"
+  ]
+];
+var ch2IntroScreen = document.getElementById("screen-ch2-intro");
+var chapter2CardScreen = document.getElementById("screen-chapter2-card");
+var chapter2Timer = null;
+function showCh2Intro(){
+  ensureAudio();
+  loadFilm("copycats");
+  primeVideo();
+  showOnly(ch2IntroScreen);
+  twStart(0, CH2_INTRO_PAGES, document.getElementById("typewriter-ch2-intro"));
+}
+function startCopycats(){
+  if (chapter2Timer !== null) { clearTimeout(chapter2Timer); chapter2Timer = null; }
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  startFilmStage("copycats");
+}
+function showChapter2Card(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  showOnly(chapter2CardScreen);
+  if (chapter2Timer !== null) { clearTimeout(chapter2Timer); }
+  chapter2Timer = setTimeout(startCopycats, 3500);
+}
+chapter2CardScreen.addEventListener("click", function(){
+  primeVideo();
+  startCopycats();
+});
+ch2IntroScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    if (twPage >= CH2_INTRO_PAGES.length - 1) { carriageSound(); }
+  } else if (twDone && twPages === CH2_INTRO_PAGES) {
+    if (twPage < CH2_INTRO_PAGES.length - 1) {
+      if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+      carriageSound();
+      twStart(twPage + 1);
+    } else {
+      showChapter2Card();
+    }
+  }
+});
+document.getElementById("ch2-enter-btn").addEventListener("click", function(){
+  showCh2Intro();
 });
 
 /* The moment a film really plays, show it. */
@@ -1094,6 +1492,175 @@ function showSummary(){
   loadFilm("bulletproof");
   twStart();
 }
+/* ---------- Copycats story summary: blue (strength) + red (love) ---------- */
+var COPYCATS_SUMMARY_PAGES = [
+  [
+    [
+      {t: "ويندي بقت فاهمة دماغها وواعية للوب اللي بيحاول يدخلها فيه، ", c: "blue"},
+      {t: "عشان تحب الولد أو يصعب عليها، ", c: "red"},
+      {t: "بس هي واقفة له وعارفة ألاعيب الدايرة كلها.", c: "blue"}
+    ],
+    [
+      {t: "هي لسه بتدور على نفسها وتايهة ومش عارفه هي ظلماه ", c: "blue"},
+      {t: "ولا هو بيوهمها فعلا، ", c: "red"},
+      {t: "ورغم إنها حاولت تفادي تحبه، إصراره ومعاملته الحلوة خلّوها تبدأ تحبه ولو بنسبة صغيرة، ", c: "red"},
+      {t: "ولو اختلفت معاه بتزعله ضعف اللي زعلها فيه.", c: "blue"}
+    ]
+  ],
+  [
+    [
+      {t: "صحابها بقوا بيتكلموا عليها من ضهرها وفاكرين الموضوع موضة لانه اتكرر كذا مرة، وهي عرفتهم على حقيقتهم ومش هترجع تصلح العلاقة، بقت بتنضف وبتميز وبتفرز الناس، ", c: "blue"},
+      {t: "والولد لسه في النص بين النضيف ", c: "blue"},
+      {t: "والسام لانها مش عارفه تقرر.", c: "red"}
+    ],
+    [
+      {t: "هي بتكتب اللي عاشته بجد، ", c: "blue"},
+      {t: "وهو بيكتب اللي سمعه، ", c: "red"},
+      {t: "وصحابها اللي غلطوا فيها زمان بقوا في فاترينة سعرهم صفر ومحدش كان بيشتريهم غيرها......", c: "blue"}
+    ]
+  ]
+];
+var summaryCopycatsScreen = document.getElementById("screen-summary-copycats");
+var summaryCopycatsShown = false;
+function startBreakdance(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  startFilmStage("breakdance");
+}
+function showCopycatsSummary(){
+  if (summaryCopycatsShown) return;
+  summaryCopycatsShown = true;
+  saveProgress("summary-copycats");
+  showOnly(summaryCopycatsScreen);
+  loadFilm("breakdance");
+  twStart(0, COPYCATS_SUMMARY_PAGES, document.getElementById("typewriter-copycats"));
+}
+summaryCopycatsScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    if (twPage >= COPYCATS_SUMMARY_PAGES.length - 1) { carriageSound(); }
+  } else if (twDone && twPages === COPYCATS_SUMMARY_PAGES) {
+    if (twPage < COPYCATS_SUMMARY_PAGES.length - 1) {
+      if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+      carriageSound();
+      twStart(twPage + 1);
+    } else {
+      startBreakdance();
+    }
+  }
+});
+
+/* ---------- Breakdance story summary: red-dominant blue/red ---------- */
+var BREAKDANCE_SUMMARY_PAGES = [
+  [
+    [
+      {t: "ويندي ادركت انها لوحدها فعلا والدنيا ضلمت فجأة وبقت تسأل نفسها مين دول الي كانو حوليها. ", c: "red"},
+      {t: "صحابها متلونين بمية لون، ومحدش له فضل عليها، ومش محتاجة حد يفكر لها او يساعدها في انها تاخد قرار لان كل كلامهم بيضرها", c: "blue"}
+    ],
+    [
+      {t: "لبست ماسك عشان متحسسش اهلها بالي هيه حاسه بيه وخبت وشها الحقيقي، وكانت هتتخانق مع الولد ", c: "red"},
+      {t: "بس ويندي منعت نفسها من ده", c: "blue"}
+    ],
+    [
+      {t: "الولد فضل يبرر ليه ما جاش في موضوع التسعين كيلو، وهي باصة له وبتسمع.", c: "red"}
+    ],
+    [
+      {t: "دماغها بدات تلف على النقطة دي، ولو حاجة في دماغها هيه مش فهمها مش هتقدر تتخطاها", c: "red"}
+    ]
+  ]
+];
+var summaryBreakdanceScreen = document.getElementById("screen-summary-breakdance");
+var summaryBreakdanceShown = false;
+function startCh2Song3(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  startFilmStage("ch2song3");
+}
+function showBreakdanceSummary(){
+  if (summaryBreakdanceShown) return;
+  summaryBreakdanceShown = true;
+  saveProgress("summary-breakdance");
+  showOnly(summaryBreakdanceScreen);
+  loadFilm("ch2song3");
+  twStart(0, BREAKDANCE_SUMMARY_PAGES, document.getElementById("typewriter-breakdance"));
+}
+summaryBreakdanceScreen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    carriageSound();
+  } else if (twDone && twPages === BREAKDANCE_SUMMARY_PAGES) {
+    startCh2Song3();
+  }
+});
+
+/* ---------- Ch2 Song 3 story summary: overwhelming red + tiny blue hints ---------- */
+var CH2S3_SUMMARY_PAGES = [
+  [
+    [
+      {t: "ويندي بتفهم الولد انها مبتقولش غير الحقيقي، ", c: "red"},
+      {t: "ومش محتاجة تثبت لحد إنها مش كدابة. ", c: "blue"},
+      {t: "الولد ما صدقهاش فهي حاولت تبرر ده", c: "red"}
+    ],
+    [
+      {t: "بتتصرف تصرفات تلقائية زي المجنونة، ممكن تقول كلام ب تلقائية وهيه مش قاصدة انها تجرح الي قدامها بيه", c: "red"}
+    ],
+    [
+      {t: "الولد بيحاول يبهرها بفلوسه والهدايه الي هو بيجبها بس هيه وصلتله إنها كمان معاها فلوس ", c: "red"},
+      {t: "ومش محتاجة فلوسه", c: "blue"}
+    ]
+  ],
+  [
+    [
+      {t: "دوايرها بقت قليلة ومقفولة بعد ما نضفتها", c: "red"}
+    ],
+    [
+      {t: "والولد بيكلمها لما بيفوق من اللي عمله فهمته انها مش قادرة ", c: "red"},
+      {t: "تدي مشاعر ولا تطبطب ولا تحب.", c: "blue"}
+    ],
+    [
+      {t: "بس بالرغم من ده الولد فضل يحاول معاها وهيه بدات فعلا انها تحبه", c: "red"}
+    ]
+  ],
+  [
+    [
+      {t: "وفي الاخر ويندي مبتقولهاش ", c: "red"},
+      {t: "لو مش ترو", c: "blue"}
+    ]
+  ]
+];
+var summaryCh2s3Screen = document.getElementById("screen-summary-ch2s3");
+var summaryCh2s3Shown = false;
+function startCh2Song4(){
+  if (twAdvanceTimer !== null) { clearTimeout(twAdvanceTimer); twAdvanceTimer = null; }
+  startFilmStage("ch2song4");
+}
+function showCh2Song3Summary(){
+  if (summaryCh2s3Shown) return;
+  summaryCh2s3Shown = true;
+  saveProgress("summary-ch2s3");
+  showOnly(summaryCh2s3Screen);
+  loadFilm("ch2song4");
+  twStart(0, CH2S3_SUMMARY_PAGES, document.getElementById("typewriter-ch2s3"));
+}
+summaryCh2s3Screen.addEventListener("click", function(){
+  ensureAudio();
+  if (twTyping) {
+    primeVideo();
+    twFinishAll();
+    if (twPage >= CH2S3_SUMMARY_PAGES.length - 1) { carriageSound(); }
+  } else if (twDone && twPages === CH2S3_SUMMARY_PAGES) {
+    if (twPage < CH2S3_SUMMARY_PAGES.length - 1) {
+      if (twAutoTimer !== null) { clearTimeout(twAutoTimer); twAutoTimer = null; }
+      carriageSound();
+      twStart(twPage + 1);
+    } else {
+      startCh2Song4();
+    }
+  }
+});
+
 filmVideo.addEventListener("ended", function(){
   /* Only the film actually on screen can end the sequence step,
      and only once: a stray "ended" from priming or a background
@@ -1106,7 +1673,11 @@ filmVideo.addEventListener("ended", function(){
     "bkam": showSummary,
     "bulletproof": showBpSummary,
     "tripod": showTripodSummary,
-    "zerof": showZerofSummary
+    "zerof": showZerofSummary,
+    "copycats": showCopycatsSummary,
+    "breakdance": showBreakdanceSummary,
+    "ch2song3": showCh2Song3Summary,
+    "ch2song4": showChapter3Countdown
   }[stage];
   if (next) { setTimeout(next, 700); }
 });
@@ -1177,11 +1748,14 @@ function resumeFilm(stage, t){
   if (!saved) return;
   var order = ["chapter1", "bkam", "summary", "bulletproof", "summary-bp",
     "tripod", "summary-tripod", "zerof", "summary-zerof", "summary-chapter",
-    "countdown"];
+    "countdown", "copycats", "summary-copycats", "breakdance",
+    "summary-breakdance", "ch2song3", "summary-ch2s3", "ch2song4",
+    "countdown-ch3"];
   var idx = order.indexOf(saved.stage);
   if (idx < 0) return;
   var t = typeof saved.t === "number" ? saved.t : 0;
-  ["bkam", "bulletproof", "tripod", "zerof"].forEach(function(stage){
+  ["bkam", "bulletproof", "tripod", "zerof", "copycats", "breakdance",
+    "ch2song3", "ch2song4"].forEach(function(stage){
     if (idx >= order.indexOf(stage)) { filmStartedStages[stage] = true; }
     if (idx > order.indexOf(stage)) { filmCompletedStages[stage] = true; }
   });
@@ -1189,6 +1763,9 @@ function resumeFilm(stage, t){
   if (idx >= order.indexOf("summary-bp")) { summaryBpShown = true; }
   if (idx >= order.indexOf("summary-tripod")) { summaryTripodShown = true; }
   if (idx >= order.indexOf("summary-zerof")) { summaryZerofShown = true; }
+  if (idx >= order.indexOf("summary-copycats")) { summaryCopycatsShown = true; }
+  if (idx >= order.indexOf("summary-breakdance")) { summaryBreakdanceShown = true; }
+  if (idx >= order.indexOf("summary-ch2s3")) { summaryCh2s3Shown = true; }
 
   switch (saved.stage) {
     case "chapter1":
@@ -1231,6 +1808,45 @@ function resumeFilm(stage, t){
       showOnly(countdownScreen);
       countdownShown = false; /* let showCountdown arm the timer */
       showCountdown();
+      break;
+    case "copycats":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      resumeFilm("copycats", t);
+      break;
+    case "summary-copycats":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      showOnly(summaryCopycatsScreen);
+      loadFilm("breakdance");
+      twStart(0, COPYCATS_SUMMARY_PAGES, document.getElementById("typewriter-copycats"));
+      break;
+    case "breakdance":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      resumeFilm("breakdance", t);
+      break;
+    case "summary-breakdance":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      showOnly(summaryBreakdanceScreen);
+      loadFilm("ch2song3");
+      twStart(0, BREAKDANCE_SUMMARY_PAGES, document.getElementById("typewriter-breakdance"));
+      break;
+    case "ch2song3":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      resumeFilm("ch2song3", t);
+      break;
+    case "summary-ch2s3":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      showOnly(summaryCh2s3Screen);
+      loadFilm("ch2song4");
+      twStart(0, CH2S3_SUMMARY_PAGES, document.getElementById("typewriter-ch2s3"));
+      break;
+    case "ch2song4":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      resumeFilm("ch2song4", t);
+      break;
+    case "countdown-ch3":
+      if (CHAPTER2_AT - Date.now() > 0) { showCountdown(); break; }
+      countdownCh3Shown = false;
+      showChapter3Countdown();
       break;
   }
 })();
