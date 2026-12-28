@@ -195,6 +195,22 @@
   .cd-sep{font-family:"Marcellus",serif;font-size:clamp(1.7rem,8vw,3.6rem);line-height:1.15}
   .cd-sep.cd-blue{color:rgba(87,215,255,.45)}
   .cd-sep.cd-red{color:rgba(255,77,106,.5)}
+  .cd3-infinity{
+    margin-top:26px;font-family:"Marcellus",serif;line-height:1;
+    font-size:clamp(3.2rem,13vw,5.4rem);letter-spacing:0;
+    background:linear-gradient(90deg,#57d7ff 0%,#57d7ff 48%,#ff2e4d 52%,#ff2e4d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 24px rgba(87,215,255,.35)) drop-shadow(0 0 24px rgba(255,46,77,.32));
+    animation:infBreath 3.8s ease-in-out infinite;
+    user-select:none;
+  }
+  @keyframes infBreath{
+    0%,100%{opacity:.72;transform:scale(.97)}
+    50%{opacity:1;transform:scale(1.03)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cd3-infinity{animation:none;opacity:.92}
+  }
   .replay-btn{
     position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px;
     display:inline-flex;align-items:center;gap:7px;min-height:40px;direction:ltr;
@@ -641,16 +657,8 @@
   <div class="cd-inner">
     <h2 class="cd-title" dir="ltr" lang="en">Chapter 3</h2>
     <div class="cd-rule" aria-hidden="true"></div>
-    <p class="cd-note" id="cd3-note" dir="ltr" lang="en">Opens December 31, 2026 at 11:00 PM Cairo time</p>
-    <div class="cd-grid" dir="ltr" role="timer" aria-label="Time remaining until Chapter 3">
-      <div class="cd-cell cd-blue"><span class="cd-num" id="cd3-days">00</span><span class="cd-label" lang="en">Days</span></div>
-      <span class="cd-sep cd-blue" aria-hidden="true">:</span>
-      <div class="cd-cell cd-blue"><span class="cd-num" id="cd3-hours">00</span><span class="cd-label" lang="en">Hours</span></div>
-      <span class="cd-sep cd-red" aria-hidden="true">:</span>
-      <div class="cd-cell cd-red"><span class="cd-num" id="cd3-mins">00</span><span class="cd-label" lang="en">Minutes</span></div>
-      <span class="cd-sep cd-red" aria-hidden="true">:</span>
-      <div class="cd-cell cd-red"><span class="cd-num" id="cd3-secs">00</span><span class="cd-label" lang="en">Seconds</span></div>
-    </div>
+    <p class="cd-note" id="cd3-note" dir="ltr" lang="en">No set time… coming when it's ready</p>
+    <div class="cd3-infinity" dir="ltr" aria-hidden="true">&infin;</div>
   </div>
 </section>
 
@@ -1349,37 +1357,15 @@ summaryZerofScreen.addEventListener("click", function(){
   }
 });
 
-/* ---------- Chapter 3 countdown ---------- */
-/* Chapter 3 opens 31 December 2026 at 11:00 PM Cairo time (UTC+2). */
+/* ---------- Chapter 3 teaser (no set date) ---------- */
 var countdownCh3Screen = document.getElementById("screen-countdown-ch3");
 var countdownCh3Shown = false;
 var countdownCh3Timer = null;
-var CHAPTER3_AT = Date.parse("2026-12-31T23:00:00+02:00");
-function updateChapter3Countdown(){
-  var left = CHAPTER3_AT - Date.now();
-  if (left <= 0) {
-    document.getElementById("cd3-days").textContent = "00";
-    document.getElementById("cd3-hours").textContent = "00";
-    document.getElementById("cd3-mins").textContent = "00";
-    document.getElementById("cd3-secs").textContent = "00";
-    document.getElementById("cd3-note").textContent = "Chapter 3 is almost here… stay close";
-    return;
-  }
-  var secs = Math.floor(left / 1000);
-  document.getElementById("cd3-days").textContent = pad2(Math.floor(secs / 86400));
-  document.getElementById("cd3-hours").textContent = pad2(Math.floor(secs % 86400 / 3600));
-  document.getElementById("cd3-mins").textContent = pad2(Math.floor(secs % 3600 / 60));
-  document.getElementById("cd3-secs").textContent = pad2(secs % 60);
-}
 function showChapter3Countdown(){
   if (countdownCh3Shown) return;
   countdownCh3Shown = true;
   saveProgress("countdown-ch3");
   showOnly(countdownCh3Screen);
-  updateChapter3Countdown();
-  if (countdownCh3Timer === null) {
-    countdownCh3Timer = setInterval(updateChapter3Countdown, 1000);
-  }
 }
 var chMenuWrap = document.getElementById("ch-menu-wrap");
 var chMenuBtn = document.getElementById("ch-menu-btn");
